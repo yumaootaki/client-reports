@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>サイト現状分析レポート（2026年11月）｜小川冷熱株式会社</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1a2f5e;
+    --navy-light:#2c4576;
+    --gold:#c9a84c;
+    --green:#2e8b57;
+    --orange:#d98c1e;
+    --red:#c0392b;
+    --bg-soft:#f4f6fa;
+    --text:#26324a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    font-size:9pt;
+    color:var(--text);
+    background:#ddd;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .page{
+    width:210mm;
+    height:297mm;
+    background:#fff;
+    margin:0 auto 6mm auto;
+    position:relative;
+    overflow:hidden;
+    page-break-after:always;
+    padding:12mm 14mm;
+  }
+  .page:last-child{page-break-after:auto;}
+  section{page-break-inside:avoid;}
+  b, strong{font-weight:700;}
+  h1,h2,h3,h4{margin:0;font-weight:700;}
+  p{margin:0 0 4pt 0;line-height:1.55;}
+  .num{font-weight:700;color:var(--navy);}
+
+  .cover{
+    background:var(--navy);
+    color:#fff;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+  }
+  .cover .kicker{letter-spacing:0.3em;font-size:9pt;color:var(--gold);margin-bottom:14pt;}
+  .cover h1{font-size:28pt;letter-spacing:0.06em;margin-bottom:10pt;}
+  .cover .sub{font-size:12pt;color:#dfe6f2;margin-bottom:36pt;}
+  .cover .company{font-size:15pt;font-weight:700;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:10pt 24pt;margin-bottom:30pt;}
+  .cover table{border-collapse:collapse;font-size:9.5pt;width:135mm;}
+  .cover table td{padding:7pt 10pt;border-bottom:1px solid rgba(255,255,255,0.25);text-align:left;}
+  .cover table td:first-child{color:var(--gold);width:32mm;font-weight:500;}
+
+  .page-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--navy);padding-bottom:6pt;margin-bottom:12pt;}
+  .page-head h2{font-size:15pt;color:var(--navy);}
+  .page-head .step-tag{font-size:8.5pt;color:#fff;background:var(--navy);padding:3pt 10pt;border-radius:3pt;}
+  .page-head .plain-tag{font-size:8.5pt;color:var(--navy);}
+  .lead{font-size:9.5pt;color:var(--navy);margin-bottom:10pt;}
+  .def-box{background:var(--bg-soft);border-left:4px solid var(--gold);padding:7pt 10pt;font-size:9pt;margin-bottom:10pt;}
+  .badge{display:inline-block;font-size:9pt;font-weight:700;padding:4pt 14pt;border-radius:14pt;color:#fff;}
+  .badge.good{background:var(--green);}
+  .badge.mid{background:var(--orange);}
+  .badge.bad{background:var(--red);}
+  .badge.na{background:#8b93a3;}
+
+  .block-title{font-size:10pt;font-weight:700;color:var(--navy);margin:10pt 0 5pt 0;padding-left:8pt;border-left:4pt solid var(--navy);}
+  table.data{width:100%;border-collapse:collapse;font-size:8.3pt;margin-bottom:6pt;}
+  table.data th{background:var(--navy);color:#fff;padding:5pt 6pt;font-weight:500;text-align:left;}
+  table.data td{padding:5pt 6pt;border-bottom:1px solid #dfe3ea;}
+  table.data tr:nth-child(even) td{background:#f7f8fb;}
+
+  .footer-note{position:absolute;bottom:8mm;left:14mm;right:14mm;font-size:7.5pt;color:#8b93a3;border-top:1px solid #e2e5ec;padding-top:4pt;display:flex;justify-content:space-between;}
+
+  .flow-wrap{display:flex;gap:6pt;margin-top:16pt;}
+  .flow-group{flex:1;border-radius:6pt;padding:10pt;}
+  .flow-group.approach{background:#eef2fb;border:1px solid #c7d3ee;}
+  .flow-group.conversion{background:#fbf5e8;border:1px solid #ecdcb2;}
+  .flow-group h3{font-size:10.5pt;margin-bottom:8pt;}
+  .flow-group.approach h3{color:var(--navy);}
+  .flow-group.conversion h3{color:#8a6d1f;}
+  .flow-step{background:#fff;border-radius:5pt;padding:8pt 9pt;margin-bottom:8pt;box-shadow:0 1px 3px rgba(0,0,0,0.08);}
+  .flow-step .num-badge{display:inline-block;width:16pt;height:16pt;line-height:16pt;text-align:center;border-radius:50%;color:#fff;font-size:8.5pt;margin-right:6pt;}
+  .flow-group.approach .num-badge{background:var(--navy);}
+  .flow-group.conversion .num-badge{background:var(--gold);}
+  .flow-step .step-name{font-weight:700;font-size:9pt;}
+  .flow-step .step-def{font-size:8pt;color:#5c6478;margin-top:3pt;}
+  .arrow-down{text-align:center;color:#aab2c3;font-size:11pt;margin:2pt 0;}
+
+  .diag-box{background:var(--navy);color:#fff;border-radius:6pt;padding:12pt 16pt;font-size:11pt;font-weight:700;text-align:center;margin:10pt 0 14pt 0;}
+  .diag-box .gold{color:var(--gold);}
+  .two-col{display:flex;gap:10pt;}
+  .two-col .col{flex:1;}
+  .issue-card{border:1px solid #e2e5ec;border-radius:6pt;padding:9pt 10pt;margin-bottom:8pt;}
+  .issue-card h4{color:var(--navy);font-size:9.5pt;margin-bottom:4pt;}
+  .good-point{background:#eef7f0;border-left:4pt solid var(--green);padding:8pt 10pt;font-size:8.7pt;margin-bottom:10pt;}
+
+  .priority-box{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;border-radius:8pt;padding:14pt 16pt;margin-bottom:12pt;}
+  .priority-box .tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:8pt;padding:2pt 9pt;border-radius:10pt;margin-bottom:6pt;}
+  .priority-box h3{font-size:13pt;margin-bottom:6pt;}
+  .priority-box p{font-size:9pt;color:#eef1f8;}
+  .seed-list{display:flex;gap:8pt;}
+  .seed-card{flex:1;background:var(--bg-soft);border-radius:6pt;padding:9pt 10pt;font-size:8.3pt;}
+  .seed-card h4{font-size:9pt;color:var(--navy);margin-bottom:4pt;}
+
+  .strength-grid{display:flex;gap:8pt;margin:12pt 0;}
+  .strength-card{flex:1;text-align:center;background:var(--bg-soft);border-radius:6pt;padding:12pt 8pt;}
+  .strength-card .icon{font-size:20pt;margin-bottom:6pt;}
+  .strength-card .t{font-weight:700;font-size:9pt;color:var(--navy);margin-bottom:3pt;}
+  .strength-card .d{font-size:8pt;color:#5c6478;}
+  .closing{text-align:center;margin-top:24pt;font-size:10pt;color:var(--navy);}
+
+  @media print{
+    @page{size:A4 portrait;margin:0;}
+    body{background:#fff;}
+    .page{margin:0;box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 表紙 -->
+<div class="page cover">
+  <div class="kicker">SITE  DIAGNOSTIC  REPORT</div>
+  <h1>サイト現状分析レポート</h1>
+  <div class="sub">〜 リニューアル後2か月の振り返り（2026年11月） 〜</div>
+  <div class="company">小川冷熱株式会社 様</div>
+  <table>
+    <tr><td>対象サイトURL</td><td>https://ogawareinetsu.com/</td></tr>
+    <tr><td>集計期間</td><td>2026年11月1日〜11月30日</td></tr>
+    <tr><td>主な目的</td><td>工事のご依頼（元請・設備会社）と採用（未経験の現場スタッフ）※サイト内容から推定</td></tr>
+    <tr><td>対応エリア</td><td>関東一円（拠点：群馬県北群馬郡榛東村／渋川・前橋・高崎が中心）</td></tr>
+  </table>
+</div>
+
+<!-- 2 全体図 -->
+<div class="page">
+  <div class="page-head"><h2>お問い合わせが生まれるまでの道すじ</h2><span class="plain-tag">全体図</span></div>
+  <p class="lead">工事のご依頼・応募は、以下の<b>5つのStep</b>を一段ずつ上りきって、初めて生まれます。今回のレポートでは、9月25日のリニューアルから2か月たったサイトを、11月のデータでひとつずつ確認していきます。</p>
+  <div class="flow-wrap">
+    <div class="flow-group approach">
+      <h3>① アプローチ：見つけてもらう</h3>
+      <div class="flow-step"><span class="num-badge">1</span><span class="step-name">検索順位・AIでの紹介</span><div class="step-def">工事先・就職先を探している人の画面に、そもそも出ているか</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><span class="num-badge">2</span><span class="step-name">クリック率</span><div class="step-def">表示されても、「ここだ」と選んでもらえているか</div></div>
+    </div>
+    <div class="flow-group conversion">
+      <h3>② コンバージョン：受け皿で活かす</h3>
+      <div class="flow-step"><span class="num-badge">3</span><span class="step-name">流入の質</span><div class="step-def">サイトに来ているのは、新しく探している人か</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><span class="num-badge">4</span><span class="step-name">サイト内での進み方</span><div class="step-def">来てくれた人が、迷わずお問い合わせ・応募まで進めているか</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><span class="num-badge">5</span><span class="step-name">反響</span><div class="step-def">最終的にお問い合わせ・電話まで到達できたか</div></div>
+    </div>
+  </div>
+  <p style="margin-top:16pt;font-size:8.7pt;color:#5c6478;">次のページから、この5つのStepについて実際のデータをひとつずつ確認していきます。</p>
+  <div class="footer-note"><span>小川冷熱株式会社 様 サイト現状分析レポート</span><span>2 / 10</span></div>
+</div>
+
+<!-- 3 Step1 -->
+<div class="page">
+  <div class="page-head"><h2>Step1　検索順位・AIでの紹介</h2><span class="step-tag">アプローチ</span></div>
+  <div class="def-box">工事先・就職先を探している人の画面に、そもそも出ているか</div>
+  <div class="block-title">データで確認できたこと（Google検索 12/1確認）</div>
+  <table class="data">
+    <tr><th>検索した言葉</th><th>Google順位</th><th>上位の会社</th></tr>
+    <tr><td>保温工事 群馬</td><td><b>4</b>位</td><td>吉田冷熱・キープウォームオカ・インサレイションテクノロジー</td></tr>
+    <tr><td>板金工事 保温 群馬</td><td><b>2</b>位</td><td>吉田冷熱（1位）</td></tr>
+    <tr><td>保温工 求人 群馬</td><td>1ページ目になし</td><td>求人サイト（Indeed・ハローワーク等）と安部保温</td></tr>
+    <tr><td>小川冷熱（社名）</td><td><b>2〜3</b>位</td><td>1位は東京都練馬区の同名の会社</td></tr>
+  </table>
+  <div class="block-title">AI検索（ChatGPT）での紹介</div>
+  <p>「群馬県の渋川・前橋・高崎あたりで、空調配管の保温工事をお願いしたい。おすすめの会社は？」と聞くと、<b>5社中の1社目「特におすすめ」</b>として紹介されました。創業1972年・保温／板金／消音・防音・渋川・前橋・高崎を中心に関東一円、という新しいサイトの内容がそのまま使われています。</p>
+  <div class="block-title">そこから考えられること</div>
+  <p>工事の言葉では、リニューアルから2か月でGoogleの<b>1ページ目上位</b>に入り、AIでは<b>おすすめの1社目</b>です。会社としての情報はしっかり伝わっています。一方、求人の言葉は求人サイトが独占しており、まだ顔を出せていません。社名検索では練馬区の同名の会社が1位に出ています。</p>
+  <div class="block-title">評価</div>
+  <span class="badge good">良好</span>
+  <p style="font-size:8.3pt;color:#5c6478;margin-top:6pt;">※Search Consoleは閲覧の権限がなく、平均掲載順位は確認できていません。Yahoo!の順位は未確認です。</p>
+  <div class="footer-note"><span>小川冷熱株式会社 様 サイト現状分析レポート</span><span>3 / 10</span></div>
+</div>
+
+<!-- 4 Step2 -->
+<div class="page">
+  <div class="page-head"><h2>Step2　クリック率</h2><span class="step-tag">アプローチ</span></div>
+  <div class="def-box">表示されても、「ここだ」と思って選んでもらえているか</div>
+  <div class="block-title">データで確認できたこと</div>
+  <p>Search Consoleの閲覧権限がなく、検索結果での表示回数・クリック率は<b>データなし</b>です。</p>
+  <p>参考として、検索結果に出ているタイトルは「<b>空調衛生設備の保温・板金工事なら小川冷熱｜群馬・関東一円</b>」で、何の会社か・どこの会社かが一目で分かる形になっています。</p>
+  <div class="block-title">そこから考えられること</div>
+  <p>11月に検索から来た方は<b>65</b>回（次ページ）でした。上位に出ている割に、まだ多くはありません。もともと「保温工事 群馬」などは探す人が多い言葉ではないため、<b>探される言葉の数そのもの</b>（工事の種類・建物の種類・地域）を増やしていく必要があると考えられます。</p>
+  <div class="block-title">確認したいこと</div>
+  <p>Search Consoleの閲覧権限をいただければ、どの言葉で何回表示され、何回選ばれているかまで確認できます。</p>
+  <div class="block-title">評価</div>
+  <span class="badge na">データなし</span>
+  <div class="footer-note"><span>小川冷熱株式会社 様 サイト現状分析レポート</span><span>4 / 10</span></div>
+</div>
+
+<!-- 5 Step3 -->
+<div class="page">
+  <div class="page-head"><h2>Step3　流入の質</h2><span class="step-tag">コンバージョン</span></div>
+  <div class="def-box">サイトに入ってきているのは、新しく探している人か</div>
+  <div class="block-title">データで確認できたこと（2026年11月・セッション数）</div>
+  <table class="data">
+    <tr><th>流入経路</th><th>セッション数</th><th>構成比</th><th>エンゲージメント率</th><th>平均時間</th></tr>
+    <tr><td>すでに接点のある方からの訪問（Direct）</td><td>169</td><td>63.3%</td><td>40.83%</td><td>14秒</td></tr>
+    <tr><td>検索エンジン経由（オーガニック検索）</td><td><b>65</b></td><td><b>24.34%</b></td><td><b>66.15%</b></td><td><b>1分04秒</b></td></tr>
+    <tr><td>SNS経由（Instagram・X など）</td><td>23</td><td>8.61%</td><td>47.83%</td><td>29秒</td></tr>
+    <tr><td>他サイト経由（Referral）</td><td>8</td><td>3%</td><td>75%</td><td>12秒</td></tr>
+    <tr><td>AI経由（ChatGPT など）</td><td>1</td><td>0.37%</td><td>100%</td><td>18秒</td></tr>
+    <tr><td><b>合計</b></td><td><b>267</b></td><td>100%</td><td>48.69%</td><td>27秒</td></tr>
+  </table>
+  <div class="block-title">そこから考えられること</div>
+  <p>検索エンジンからの訪問は<b>24.34%</b>で、「良好」の基準（50%以上）には届いていません。ただ、検索から来た方は平均<b>1分04秒</b>見ていて、エンゲージメント率も<b>66.15%</b>と高く、<b>来てくれた人の質は高い</b>状態です。</p>
+  <p>Direct（平均<b>14秒</b>）には、社内の方・取引先の確認や機械的なアクセスも含まれていると考えられます。11月にはAI経由の訪問も<b>1</b>回あり、AIからの紹介が実際の訪問につながり始めています。</p>
+  <div class="block-title">評価</div>
+  <span class="badge mid">改善余地あり</span>
+  <div class="footer-note"><span>小川冷熱株式会社 様 サイト現状分析レポート</span><span>5 / 10</span></div>
+</div>
+
+<!-- 6 Step4 -->
+<div class="page">
+  <div class="page-head"><h2>Step4　サイト内での進み方</h2><span class="step-tag">コンバージョン</span></div>
+  <div class="def-box">来てくれた人が、迷わずお問い合わせ・応募まで進めているか</div>
+  <div class="block-title">データで確認できたこと（2026年11月）</div>
+  <p>アクティブユーザーあたりの平均エンゲージメント時間：<b>31秒</b>（検索から来た方に限ると<b>1分04秒</b>）</p>
+  <table class="data">
+    <tr><th>よく見られているページ</th><th>表示回数</th><th>平均時間</th></tr>
+    <tr><td>トップページ</td><td><b>165</b></td><td>13秒</td></tr>
+    <tr><td>会社概要（/information）</td><td><b>68</b></td><td>16秒</td></tr>
+    <tr><td>お問い合わせ（/form/inquiry）</td><td><b>55</b></td><td>15秒</td></tr>
+    <tr><td>ブログ一覧（/blog）</td><td><b>21</b></td><td>30秒</td></tr>
+    <tr><td>小川冷熱について（/about）</td><td><b>20</b></td><td>16秒</td></tr>
+    <tr><td>お問い合わせ確認画面</td><td><b>20</b></td><td>9秒</td></tr>
+    <tr><td>業務内容（/work）</td><td><b>19</b></td><td>24秒</td></tr>
+    <tr><td>未経験者向け求人（/recruit/beginner）</td><td><b>17</b></td><td><b>1分01秒</b></td></tr>
+    <tr><td>採用情報（/recruit）</td><td><b>15</b></td><td>43秒</td></tr>
+  </table>
+  <div class="block-title">そこから考えられること</div>
+  <p>お問い合わせページが3番目によく見られ、確認画面まで<b>20</b>回進んでいます。迷わずフォームまでたどり着けている、良い作りです。採用ページは、表示は少ないものの<b>未経験者向け求人が平均1分01秒</b>とじっくり読まれています。</p>
+  <p>一方、<b>施工実績は上位に入っていません</b>。掲載は<b>6件</b>で、すべて2022年9月の掲載のままです。元請・設備会社の方が「どんな現場をやっているか」を確かめる材料が少ない状態です。</p>
+  <div class="block-title">評価</div>
+  <span class="badge mid">改善余地あり</span>
+  <div class="footer-note"><span>小川冷熱株式会社 様 サイト現状分析レポート</span><span>6 / 10</span></div>
+</div>
+
+<!-- 7 Step5＋サイト診断 -->
+<div class="page">
+  <div class="page-head"><h2>Step5　反響／サイトの現状診断</h2><span class="step-tag">コンバージョン</span></div>
+  <div class="block-title">Step5：期間中の反響件数</div>
+  <p>11月の反響として記録されたのは、<b>お問い合わせ14回（12人）</b>と<b>電話ボタンのタップ4回（3人）</b>でした。検索から来た方の反響は<b>4</b>回（反響率<b>6.15%</b>）と、来てくれた人からはしっかり反響が出ています。</p>
+  <p>ただし、お問い合わせフォームは工事のご依頼と営業の両方が届くため、<b>本当の工事のご相談が何件だったか</b>はデータからは分かりません。実際の中身を教えていただければ、本当の反響数を確認できます。</p>
+  <div style="text-align:center;margin:6pt 0;"><span class="badge good">良好</span></div>
+  <div class="block-title">サイトの現状診断</div>
+  <table class="data">
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>サイトの作り</td><td>2026年9月25日にリニューアル。工事のご依頼と採用の入口が最初に分かれていて、目的別に進める作りです</td></tr>
+    <tr><td>表示速度（PageSpeed）</td><td>スマホ<b>67点</b>／PC<b>83点</b></td></tr>
+    <tr><td>施工実績</td><td><b>6件</b>（すべて2022年9月の掲載）</td></tr>
+    <tr><td>ブログ・お知らせ</td><td>最新は9月25日「ホームページをリニューアルしました」。<b>10月・11月の更新はなし</b></td></tr>
+    <tr><td>採用情報</td><td>働く環境・社員インタビュー・未経験者向け・経験者向けのページと採用エントリーフォームあり</td></tr>
+  </table>
+  <div class="footer-note"><span>小川冷熱株式会社 様 サイト現状分析レポート</span><span>7 / 10</span></div>
+</div>
+
+<!-- 8 総合診断 -->
+<div class="page">
+  <div class="page-head"><h2>いまの状態を一言でいうと</h2><span class="plain-tag">総合診断</span></div>
+  <div class="diag-box"><span class="gold">受け皿は完成</span>。次は、見つけてもらう入口を増やす段階です</div>
+  <div class="good-point">
+    <b>良い点：</b>リニューアルから2か月で「保温工事 群馬」<b>4位</b>、「板金工事 保温 群馬」<b>2位</b>。ChatGPTでは渋川・前橋・高崎の保温工事で<b>「特におすすめ」の1社目</b>として紹介されています。検索から来た方は平均<b>1分04秒</b>見て、反響率も<b>6.15%</b>と高めです。
+  </div>
+  <div class="two-col">
+    <div class="col">
+      <div class="issue-card">
+        <h4>① 探される言葉の数が少ない（アプローチ）</h4>
+        <p style="font-size:8.5pt;">上位に出ていても、検索からの訪問は月<b>65</b>回。「保温工事 群馬」だけでは探す人が限られます。求人の言葉では1ページ目に出ていません。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="issue-card">
+        <h4>② 新しい情報が止まっている（コンバージョン）</h4>
+        <p style="font-size:8.5pt;">ブログは10月・11月の更新がなく、施工実績も2022年の6件のまま。元請の方が仕事ぶりを確かめる材料が少ない状態です。</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin-top:10pt;font-size:9pt;color:var(--navy);">AIにも検索にも「群馬の保温工事なら小川冷熱」と伝わる土台はできています。<b>新しい情報を定期的に足して、入口の数を増やす</b>ことで、さらに伸ばせる状態です。</p>
+  <div class="footer-note"><span>小川冷熱株式会社 様 サイト現状分析レポート</span><span>8 / 10</span></div>
+</div>
+
+<!-- 9 打ち手 -->
+<div class="page">
+  <div class="page-head"><h2>これからの打ち手</h2><span class="plain-tag">推奨施策の方向性</span></div>
+  <div class="priority-box">
+    <span class="tag">最優先</span>
+    <h3>ブログ・施工実績を定期的に増やし、探される入口を広げる</h3>
+    <p>サイトの土台は整い、検索からもAIからも評価されています。足りないのは<b>入口の数</b>と<b>新しさ</b>です。「工場 配管 保温」「ダクト 消音」「ラッキング 前橋」のように、<b>工事の種類×建物×地域</b>の言葉で記事を増やすと、探される言葉が広がり、AIが参考にする情報も増えていきます。10月・11月は更新が止まっているため、まずは定期的に更新し続ける仕組みを作ることが一番効きます。</p>
+  </div>
+  <div class="block-title">今後見えてくる展開（種まき）</div>
+  <div class="seed-list">
+    <div class="seed-card">
+      <h4>施工実績を今の現場で更新</h4>
+      <p>2022年の6件から、最近の工場・プラント・ビルの現場写真に入れ替えると、元請の方が仕事ぶりを確かめやすくなります。</p>
+    </div>
+    <div class="seed-card">
+      <h4>未経験者向けの記事で採用の入口を</h4>
+      <p>未経験者向け求人は平均1分01秒読まれています。「保温工の仕事内容」「未経験から何か月で一人前」などの記事で、求職者の入口を作れます。</p>
+    </div>
+    <div class="seed-card">
+      <h4>社名で迷わせない</h4>
+      <p>「小川冷熱」では練馬区の同名の会社が1位です。Googleマップの会社情報や記事で「群馬・榛東村の小川冷熱」をはっきりさせる工夫ができます。</p>
+    </div>
+  </div>
+  <div class="footer-note"><span>小川冷熱株式会社 様 サイト現状分析レポート</span><span>9 / 10</span></div>
+</div>
+
+<!-- 10 まとめ -->
+<div class="page">
+  <div class="page-head"><h2>まず、ここから</h2><span class="plain-tag">まとめ</span></div>
+  <p class="lead">リニューアルしたサイトは、すでに「群馬の保温工事の会社」としてしっかり評価されています。</p>
+  <div class="strength-grid">
+    <div class="strength-card"><div class="icon">🤖</div><div class="t">AIで「特におすすめ」</div><div class="d">渋川・前橋・高崎の保温工事で、ChatGPTが1社目に紹介しています</div></div>
+    <div class="strength-card"><div class="icon">🔍</div><div class="t">Googleで上位</div><div class="d">「保温工事 群馬」4位、「板金工事 保温 群馬」2位に入っています</div></div>
+    <div class="strength-card"><div class="icon">📞</div><div class="t">反響につながる作り</div><div class="d">検索から来た方の反響率は6.15%。お問い合わせまで迷わず進めています</div></div>
+  </div>
+  <p>あとは、新しい記事と施工実績を定期的に足して、見つけてもらう入口を広げることで、工事のご相談・応募の両方を増やせる余地が大きいと考えられます。まずは今回のデータを一緒に振り返りながら、どの工事・どの地域の言葉から増やしていくか、無理のない範囲で考えていければと思います。</p>
+  <div class="closing">ご不明な点や、進め方について、いつでもご相談ください。</div>
+  <div class="footer-note"><span>小川冷熱株式会社 様 サイト現状分析レポート</span><span>10 / 10</span></div>
+</div>
+
+</body>
+</html>
