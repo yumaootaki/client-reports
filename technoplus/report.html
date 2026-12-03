@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>サイト現状分析レポート（2026年11月）｜株式会社テクノプラス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1a2f5e;
+    --navy-light:#2c4576;
+    --gold:#c9a84c;
+    --green:#2e8b57;
+    --orange:#d98c1e;
+    --red:#c0392b;
+    --bg-soft:#f4f6fa;
+    --text:#26324a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    font-size:9pt;
+    color:var(--text);
+    background:#ddd;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .page{
+    width:210mm;
+    height:297mm;
+    background:#fff;
+    margin:0 auto 6mm auto;
+    position:relative;
+    overflow:hidden;
+    page-break-after:always;
+    padding:12mm 14mm;
+  }
+  .page:last-child{page-break-after:auto;}
+  section{page-break-inside:avoid;}
+  b, strong{font-weight:700;}
+  h1,h2,h3,h4{margin:0;font-weight:700;}
+  p{margin:0 0 4pt 0;line-height:1.55;}
+  .num{font-weight:700;color:var(--navy);}
+
+  .cover{
+    background:var(--navy);
+    color:#fff;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+  }
+  .cover .kicker{letter-spacing:0.3em;font-size:9pt;color:var(--gold);margin-bottom:14pt;}
+  .cover h1{font-size:28pt;letter-spacing:0.06em;margin-bottom:10pt;}
+  .cover .sub{font-size:12pt;color:#dfe6f2;margin-bottom:36pt;}
+  .cover .company{font-size:15pt;font-weight:700;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:10pt 24pt;margin-bottom:30pt;}
+  .cover table{border-collapse:collapse;font-size:9.5pt;width:135mm;}
+  .cover table td{padding:7pt 10pt;border-bottom:1px solid rgba(255,255,255,0.25);text-align:left;}
+  .cover table td:first-child{color:var(--gold);width:32mm;font-weight:500;}
+
+  .page-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--navy);padding-bottom:6pt;margin-bottom:12pt;}
+  .page-head h2{font-size:15pt;color:var(--navy);}
+  .page-head .step-tag{font-size:8.5pt;color:#fff;background:var(--navy);padding:3pt 10pt;border-radius:3pt;}
+  .page-head .plain-tag{font-size:8.5pt;color:var(--navy);}
+  .lead{font-size:9.5pt;color:var(--navy);margin-bottom:10pt;}
+  .def-box{background:var(--bg-soft);border-left:4px solid var(--gold);padding:7pt 10pt;font-size:9pt;margin-bottom:10pt;}
+  .badge{display:inline-block;font-size:9pt;font-weight:700;padding:4pt 14pt;border-radius:14pt;color:#fff;}
+  .badge.good{background:var(--green);}
+  .badge.mid{background:var(--orange);}
+  .badge.bad{background:var(--red);}
+  .badge.na{background:#8b93a3;}
+
+  .block-title{font-size:10pt;font-weight:700;color:var(--navy);margin:10pt 0 5pt 0;padding-left:8pt;border-left:4pt solid var(--navy);}
+  table.data{width:100%;border-collapse:collapse;font-size:8.3pt;margin-bottom:6pt;}
+  table.data th{background:var(--navy);color:#fff;padding:5pt 6pt;font-weight:500;text-align:left;}
+  table.data td{padding:5pt 6pt;border-bottom:1px solid #dfe3ea;}
+  table.data tr:nth-child(even) td{background:#f7f8fb;}
+
+  .footer-note{position:absolute;bottom:8mm;left:14mm;right:14mm;font-size:7.5pt;color:#8b93a3;border-top:1px solid #e2e5ec;padding-top:4pt;display:flex;justify-content:space-between;}
+
+  .flow-wrap{display:flex;gap:6pt;margin-top:16pt;}
+  .flow-group{flex:1;border-radius:6pt;padding:10pt;}
+  .flow-group.approach{background:#eef2fb;border:1px solid #c7d3ee;}
+  .flow-group.conversion{background:#fbf5e8;border:1px solid #ecdcb2;}
+  .flow-group h3{font-size:10.5pt;margin-bottom:8pt;}
+  .flow-group.approach h3{color:var(--navy);}
+  .flow-group.conversion h3{color:#8a6d1f;}
+  .flow-step{background:#fff;border-radius:5pt;padding:8pt 9pt;margin-bottom:8pt;box-shadow:0 1px 3px rgba(0,0,0,0.08);}
+  .flow-step .num-badge{display:inline-block;width:16pt;height:16pt;line-height:16pt;text-align:center;border-radius:50%;color:#fff;font-size:8.5pt;margin-right:6pt;}
+  .flow-group.approach .num-badge{background:var(--navy);}
+  .flow-group.conversion .num-badge{background:var(--gold);}
+  .flow-step .step-name{font-weight:700;font-size:9pt;}
+  .flow-step .step-def{font-size:8pt;color:#5c6478;margin-top:3pt;}
+  .arrow-down{text-align:center;color:#aab2c3;font-size:11pt;margin:2pt 0;}
+
+  .diag-box{background:var(--navy);color:#fff;border-radius:6pt;padding:12pt 16pt;font-size:11pt;font-weight:700;text-align:center;margin:10pt 0 14pt 0;}
+  .diag-box .gold{color:var(--gold);}
+  .two-col{display:flex;gap:10pt;}
+  .two-col .col{flex:1;}
+  .issue-card{border:1px solid #e2e5ec;border-radius:6pt;padding:9pt 10pt;margin-bottom:8pt;}
+  .issue-card h4{color:var(--navy);font-size:9.5pt;margin-bottom:4pt;}
+  .good-point{background:#eef7f0;border-left:4pt solid var(--green);padding:8pt 10pt;font-size:8.7pt;margin-bottom:10pt;}
+
+  .priority-box{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;border-radius:8pt;padding:14pt 16pt;margin-bottom:12pt;}
+  .priority-box .tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:8pt;padding:2pt 9pt;border-radius:10pt;margin-bottom:6pt;}
+  .priority-box h3{font-size:13pt;margin-bottom:6pt;}
+  .priority-box p{font-size:9pt;color:#eef1f8;}
+  .seed-list{display:flex;gap:8pt;}
+  .seed-card{flex:1;background:var(--bg-soft);border-radius:6pt;padding:9pt 10pt;font-size:8.3pt;}
+  .seed-card h4{font-size:9pt;color:var(--navy);margin-bottom:4pt;}
+
+  .strength-grid{display:flex;gap:8pt;margin:12pt 0;}
+  .strength-card{flex:1;text-align:center;background:var(--bg-soft);border-radius:6pt;padding:12pt 8pt;}
+  .strength-card .icon{font-size:20pt;margin-bottom:6pt;}
+  .strength-card .t{font-weight:700;font-size:9pt;color:var(--navy);margin-bottom:3pt;}
+  .strength-card .d{font-size:8pt;color:#5c6478;}
+  .closing{text-align:center;margin-top:24pt;font-size:10pt;color:var(--navy);}
+
+  @media print{
+    @page{size:A4 portrait;margin:0;}
+    body{background:#fff;}
+    .page{margin:0;box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 表紙 -->
+<div class="page cover">
+  <div class="kicker">SITE  DIAGNOSTIC  REPORT</div>
+  <h1>サイト現状分析レポート</h1>
+  <div class="sub">〜 2026年11月のデータから見る、いまのサイトの状態 〜</div>
+  <div class="company">株式会社テクノプラス 様</div>
+  <table>
+    <tr><td>対象サイトURL</td><td>https://technoplus-ltd.com/</td></tr>
+    <tr><td>集計期間</td><td>2026年11月1日〜11月30日</td></tr>
+    <tr><td>主な目的</td><td>コア抜き・切断・斫り工事のご依頼と現場スタッフの採用 ※サイト内容から推定</td></tr>
+    <tr><td>対応エリア</td><td>全国（本社：神奈川県横浜市都筑区。首都圏の現場が中心）</td></tr>
+  </table>
+</div>
+
+<!-- 2 全体図 -->
+<div class="page">
+  <div class="page-head"><h2>お問い合わせが生まれるまでの道すじ</h2><span class="plain-tag">全体図</span></div>
+  <p class="lead">工事のご依頼・応募は、以下の<b>5つのStep</b>を一段ずつ上りきって、初めて生まれます。今回のレポートでは、11月のデータでひとつずつ確認していきます。</p>
+  <div class="flow-wrap">
+    <div class="flow-group approach">
+      <h3>① アプローチ：見つけてもらう</h3>
+      <div class="flow-step"><span class="num-badge">1</span><span class="step-name">検索順位・AIでの紹介</span><div class="step-def">工事先・就職先を探している人の画面に、そもそも出ているか</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><span class="num-badge">2</span><span class="step-name">クリック率</span><div class="step-def">表示されても、「ここだ」と選んでもらえているか</div></div>
+    </div>
+    <div class="flow-group conversion">
+      <h3>② コンバージョン：受け皿で活かす</h3>
+      <div class="flow-step"><span class="num-badge">3</span><span class="step-name">流入の質</span><div class="step-def">サイトに来ているのは、新しく探している人か</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><span class="num-badge">4</span><span class="step-name">サイト内での進み方</span><div class="step-def">来てくれた人が、迷わずお問い合わせ・応募まで進めているか</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><span class="num-badge">5</span><span class="step-name">反響</span><div class="step-def">最終的にお問い合わせ・電話まで到達できたか</div></div>
+    </div>
+  </div>
+  <p style="margin-top:16pt;font-size:8.7pt;color:#5c6478;">次のページから、この5つのStepについて実際のデータをひとつずつ確認していきます。</p>
+  <div class="footer-note"><span>株式会社テクノプラス 様 サイト現状分析レポート</span><span>2 / 10</span></div>
+</div>
+
+
+
+<!-- 3 Step1 -->
+<div class="page">
+  <div class="page-head"><h2>Step1　検索順位・AIでの紹介</h2><span class="step-tag">アプローチ</span></div>
+  <div class="def-box">工事先・就職先を探している人の画面に、そもそも出ているか</div>
+  <div class="block-title">データで確認できたこと（Google検索 12/3確認）</div>
+  <table class="data">
+    <tr><th>検索した言葉</th><th>Google順位</th><th>上位の会社</th></tr>
+    <tr><td>コアボーリング 横浜</td><td><b>1</b>位</td><td>—</td></tr>
+    <tr><td>コンクリート 切断 横浜</td><td><b>4</b>位</td><td>ツクリンク・コアヌキ・ホリドロ</td></tr>
+    <tr><td>ワイヤーソー 神奈川</td><td><b>8</b>位</td><td>浜田工業・セイショウダイヤ・コアヌキなど</td></tr>
+    <tr><td>はつり 求人 横浜</td><td>1ページ目になし</td><td>求人サイト（Indeed・タウンワーク・ハローワーク等）</td></tr>
+    <tr><td>テクノプラス 都筑区（社名）</td><td><b>1</b>位</td><td>—</td></tr>
+  </table>
+  <div class="block-title">そこから考えられること</div>
+  <p>看板の工事「コアボーリング 横浜」で<b>1位</b>、「コンクリート 切断 横浜」でも<b>4位</b>と、専門工事の言葉でしっかり上位に出ています。11月には<b>AI（ChatGPTなど）経由の訪問も1回</b>あり、AIからの紹介も始まっています。一方、ワイヤーソーはまだ8位で、求人の言葉では求人サイトが並び、顔を出せていません。</p>
+  <div class="block-title">評価</div>
+  <span class="badge good">良好</span>
+  <p style="font-size:8.3pt;color:#5c6478;margin-top:6pt;">※ChatGPTへの質問は回答が返らず、今回は未確認です。Search Consoleは閲覧の権限がなく、平均掲載順位は確認できていません。Yahoo!の順位は未確認です。</p>
+  <div class="footer-note"><span>株式会社テクノプラス 様 サイト現状分析レポート</span><span>3 / 10</span></div>
+</div>
+
+<!-- 4 Step2 -->
+<div class="page">
+  <div class="page-head"><h2>Step2　クリック率</h2><span class="step-tag">アプローチ</span></div>
+  <div class="def-box">表示されても、「ここだ」と思って選んでもらえているか</div>
+  <div class="block-title">データで確認できたこと</div>
+  <p>Search Consoleの閲覧権限がなく、検索結果での表示回数・クリック率は<b>データなし</b>です。</p>
+  <div class="block-title">そこから考えられること</div>
+  <p>11月に検索から来た方は<b>95</b>回（次ページ）と、専門工事の会社としては多めです。ブログ81件・施工実績28件が、さまざまな言葉の入口になっていると考えられます。</p>
+  <div class="block-title">確認したいこと</div>
+  <p>Search Consoleの閲覧権限をいただければ、どの言葉で何回表示され、何回選ばれているかまで確認できます。</p>
+  <div class="block-title">評価</div>
+  <span class="badge na">データなし</span>
+  <div class="footer-note"><span>株式会社テクノプラス 様 サイト現状分析レポート</span><span>4 / 10</span></div>
+</div>
+
+<!-- 5 Step3 -->
+<div class="page">
+  <div class="page-head"><h2>Step3　流入の質</h2><span class="step-tag">コンバージョン</span></div>
+  <div class="def-box">サイトに入ってきているのは、新しく探している人か</div>
+  <div class="block-title">データで確認できたこと（2026年11月・セッション数）</div>
+  <table class="data">
+    <tr><th>流入経路</th><th>セッション数</th><th>構成比</th><th>エンゲージメント率</th><th>平均時間</th></tr>
+    <tr><td>すでに接点のある方からの訪問（Direct）</td><td>124</td><td>48.82%</td><td>20.97%</td><td>5秒</td></tr>
+    <tr><td>検索エンジン経由（オーガニック検索）</td><td><b>95</b></td><td><b>37.4%</b></td><td><b>62.11%</b></td><td><b>41秒</b></td></tr>
+    <tr><td>他サイト経由（Referral）</td><td>34</td><td>13.39%</td><td>2.94%</td><td>0秒</td></tr>
+    <tr><td>AI経由（ChatGPT など）</td><td>1</td><td>0.39%</td><td>100%</td><td><b>12分32秒</b></td></tr>
+    <tr><td><b>合計</b></td><td><b>254</b></td><td>100%</td><td>34.25%</td><td>21秒</td></tr>
+  </table>
+  <div class="block-title">そこから考えられること</div>
+  <p>検索エンジンからの訪問は<b>37.4%</b>で、「良好」の基準（50%以上）にもう一歩です。検索から来た方は平均<b>41秒</b>、エンゲージメント率<b>62.11%</b>と質は高めです。AI経由で来た1人は<b>12分32秒</b>もサイトを見ています。</p>
+  <p>他サイト経由の34回は平均<b>0秒</b>で、機械的なアクセスが中心と考えられます。Direct（平均5秒）も同様の訪問を多く含むと考えられます。</p>
+  <div class="block-title">評価</div>
+  <span class="badge mid">改善余地あり</span>
+  <div class="footer-note"><span>株式会社テクノプラス 様 サイト現状分析レポート</span><span>5 / 10</span></div>
+</div>
+
+<!-- 6 Step4 -->
+<div class="page">
+  <div class="page-head"><h2>Step4　サイト内での進み方</h2><span class="step-tag">コンバージョン</span></div>
+  <div class="def-box">来てくれた人が、迷わずお問い合わせ・応募まで進めているか</div>
+  <div class="block-title">データで確認できたこと（2026年11月）</div>
+  <p>アクティブユーザーあたりの平均エンゲージメント時間：<b>23秒</b>（検索から来た方に限ると<b>41秒</b>）</p>
+  <table class="data">
+    <tr><th>よく見られているページ</th><th>表示回数</th><th>平均時間</th></tr>
+    <tr><td>トップページ</td><td><b>124</b></td><td>17秒</td></tr>
+    <tr><td>お問い合わせ（/contact）</td><td><b>28</b></td><td><b>50秒</b></td></tr>
+    <tr><td>会社概要（/information）</td><td><b>28</b></td><td>16秒</td></tr>
+    <tr><td>施工実績（/jisseki）</td><td><b>16</b></td><td>26秒</td></tr>
+    <tr><td>業務案内（/work）</td><td><b>15</b></td><td><b>56秒</b></td></tr>
+    <tr><td>実績「ワイヤーソー煙突撤去工事」など</td><td><b>11</b></td><td>12秒</td></tr>
+    <tr><td>各種募集（/recruit）</td><td><b>9</b></td><td>31秒</td></tr>
+  </table>
+  <div class="block-title">そこから考えられること</div>
+  <p>業務案内（平均<b>56秒</b>）とお問い合わせ（<b>50秒</b>）がじっくり見られていて、工事内容を確かめてから問い合わせに進む流れができています。個別の施工実績の記事からも入ってきています。</p>
+  <p>一方、<b>施工実績は2026年6月、ブログは9月15日で更新が止まっています</b>。また、対応エリアは「全国」とありますが、地域ごとの実績の見せ方はまだ少ない状態です。</p>
+  <div class="block-title">評価</div>
+  <span class="badge good">良好</span>
+  <div class="footer-note"><span>株式会社テクノプラス 様 サイト現状分析レポート</span><span>6 / 10</span></div>
+</div>
+
+<!-- 7 Step5＋サイト診断 -->
+<div class="page">
+  <div class="page-head"><h2>Step5　反響／サイトの現状診断</h2><span class="step-tag">コンバージョン</span></div>
+  <div class="block-title">Step5：期間中の反響件数</div>
+  <p>11月の反響として記録されたのは、<b>お問い合わせ6回（5人）</b>と<b>電話ボタンのタップ1回</b>の計<b>7</b>回でした。そのうち<b>3回は検索から来た方</b>です。</p>
+  <p>お問い合わせが工事のご依頼か応募か営業かは、データからは分かりません。中身を教えていただければ、本当の反響数を確認できます。</p>
+  <div style="text-align:center;margin:6pt 0;"><span class="badge good">良好</span></div>
+  <div class="block-title">サイトの現状診断</div>
+  <table class="data">
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>サイトの作り</td><td>2023年2月公開。業務案内・施工実績・各種募集・会社概要・ブログ・お問い合わせ。LINEの窓口あり</td></tr>
+    <tr><td>表示速度（PageSpeed）</td><td>スマホ<b>36点</b>／PC<b>60点</b></td></tr>
+    <tr><td>施工実績</td><td><b>28件</b>（最新は2026年6月22日）</td></tr>
+    <tr><td>ブログ・お知らせ</td><td><b>81件</b>。最新は2026年9月15日で、<b>10月・11月の更新なし</b></td></tr>
+    <tr><td>採用情報</td><td>現場スタッフ・営業スタッフ（正社員）。月給25〜40万円、寮・社宅あり。協力会社・一人親方の募集も</td></tr>
+  </table>
+  <div class="footer-note"><span>株式会社テクノプラス 様 サイト現状分析レポート</span><span>7 / 10</span></div>
+</div>
+
+<!-- 8 総合診断 -->
+<div class="page">
+  <div class="page-head"><h2>いまの状態を一言でいうと</h2><span class="plain-tag">総合診断</span></div>
+  <div class="diag-box"><span class="gold">専門工事の言葉では強い</span>。更新を止めずに、採用と全国の入口へ広げる段階です</div>
+  <div class="good-point">
+    <b>良い点：</b>「コアボーリング 横浜」<b>1位</b>、「コンクリート 切断 横浜」<b>4位</b>。ブログ<b>81件</b>・施工実績<b>28件</b>の積み重ねで、検索から月<b>95</b>回の訪問があり、11月の反響は<b>7</b>回。業務案内は平均<b>56秒</b>読まれ、AI経由の訪問も始まっています。
+  </div>
+  <div class="two-col">
+    <div class="col">
+      <div class="issue-card">
+        <h4>① 更新が止まりかけている（アプローチ）</h4>
+        <p style="font-size:8.5pt;">施工実績は6月、ブログは9月15日が最後です。積み上げてきた入口を保つには、更新を続けることが大事です。ワイヤーソーはまだ8位です。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="issue-card">
+        <h4>② 採用の入口がない（コンバージョン）</h4>
+        <p style="font-size:8.5pt;">「はつり 求人 横浜」では求人サイトが独占しています。募集ページは平均31秒読まれていますが、見られたのは月<b>9</b>回です。</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin-top:10pt;font-size:9pt;color:var(--navy);">これまでの記事と実績が、そのまま反響につながっている良い状態です。<b>この流れを止めずに続け、採用と他の地域にも広げる</b>ことで、さらに伸ばせます。</p>
+  <div class="footer-note"><span>株式会社テクノプラス 様 サイト現状分析レポート</span><span>8 / 10</span></div>
+</div>
+
+<!-- 9 打ち手 -->
+<div class="page">
+  <div class="page-head"><h2>これからの打ち手</h2><span class="plain-tag">推奨施策の方向性</span></div>
+  <div class="priority-box">
+    <span class="tag">最優先</span>
+    <h3>施工実績とブログの更新を再開し、続ける仕組みを作る</h3>
+    <p>81件のブログと28件の実績が、検索とAIからの入口になっています。この入口は、更新が止まると少しずつ弱くなります。「ワイヤーソー 解体 川崎」「コア抜き マンション 東京」「ウォールソー 開口 相模原」のように、<b>工法×建物×地域</b>で実績と記事を毎月足していくと、まだ8位のワイヤーソーや、横浜以外の地域でも上位を狙えます。</p>
+  </div>
+  <div class="block-title">今後見えてくる展開（種まき）</div>
+  <div class="seed-list">
+    <div class="seed-card">
+      <h4>現場スタッフ・一人親方の採用</h4>
+      <p>「未経験からコア抜き職人へ」「寮ありで地方から」などの記事で、求人サイトに頼らない応募の入口を作れます。</p>
+    </div>
+    <div class="seed-card">
+      <h4>よくある質問・費用の目安</h4>
+      <p>「コア抜き1穴いくら」「騒音・粉じん対策は」など、元請の方が最初に知りたいことを載せると、問い合わせが早くなります。</p>
+    </div>
+    <div class="seed-card">
+      <h4>AIの紹介を増やす</h4>
+      <p>AI経由で来た方は12分以上見ています。記事が増えるほど、AIが「横浜のコア抜き・切断の会社」として紹介する材料も増えます。</p>
+    </div>
+  </div>
+  <div class="footer-note"><span>株式会社テクノプラス 様 サイト現状分析レポート</span><span>9 / 10</span></div>
+</div>
+
+<!-- 10 まとめ -->
+<div class="page">
+  <div class="page-head"><h2>まず、ここから</h2><span class="plain-tag">まとめ</span></div>
+  <p class="lead">積み重ねてきた記事と実績が、検索からの反響につながっています。</p>
+  <div class="strength-grid">
+    <div class="strength-card"><div class="icon">🔍</div><div class="t">看板の工事で1位</div><div class="d">「コアボーリング 横浜」1位、「コンクリート 切断 横浜」4位です</div></div>
+    <div class="strength-card"><div class="icon">📝</div><div class="t">記事81件・実績28件</div><div class="d">積み重ねた記事が入口になり、検索から月95回の訪問があります</div></div>
+    <div class="strength-card"><div class="icon">📞</div><div class="t">反響につながる</div><div class="d">11月の反響は7回。業務案内とお問い合わせがじっくり読まれています</div></div>
+  </div>
+  <p>あとは、止まっている更新を再開して続けることと、採用・他の地域へ入口を広げることで、さらに伸ばせる余地が大きいと考えられます。まずは今回のデータを一緒に振り返りながら、どの工法・どの地域の実績から載せていくか、無理のない範囲で考えていければと思います。</p>
+  <div class="closing">ご不明な点や、進め方について、いつでもご相談ください。</div>
+  <div class="footer-note"><span>株式会社テクノプラス 様 サイト現状分析レポート</span><span>10 / 10</span></div>
+</div>
+
+</body>
+</html>
