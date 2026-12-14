@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>株式会社ニモト工業 様 サイト現状分析レポート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1a2f5e;
+    --navy-light:#2c4576;
+    --gold:#c9a84c;
+    --green:#2e8b57;
+    --orange:#d98c1e;
+    --red:#c0392b;
+    --bg-soft:#f4f6fa;
+    --text:#26324a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    font-size:9pt;
+    color:var(--text);
+    background:#ddd;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .page{
+    width:210mm;
+    height:297mm;
+    background:#fff;
+    margin:0 auto 6mm auto;
+    position:relative;
+    overflow:hidden;
+    page-break-after:always;
+    padding:12mm 14mm;
+  }
+  .page:last-child{page-break-after:auto;}
+  section{page-break-inside:avoid;}
+  b, strong{font-weight:700;}
+  h1,h2,h3,h4{margin:0;font-weight:700;}
+  p{margin:0 0 4pt 0;line-height:1.55;}
+  .num{font-weight:700;color:var(--navy);}
+
+  .cover{
+    background:var(--navy);
+    color:#fff;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+  }
+  .cover .kicker{letter-spacing:0.3em;font-size:9pt;color:var(--gold);margin-bottom:14pt;}
+  .cover h1{font-size:28pt;letter-spacing:0.06em;margin-bottom:10pt;}
+  .cover .sub{font-size:12pt;color:#dfe6f2;margin-bottom:36pt;}
+  .cover .company{font-size:15pt;font-weight:700;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:10pt 24pt;margin-bottom:30pt;}
+  .cover table{border-collapse:collapse;font-size:9.5pt;width:135mm;}
+  .cover table td{padding:7pt 10pt;border-bottom:1px solid rgba(255,255,255,0.25);text-align:left;}
+  .cover table td:first-child{color:var(--gold);width:32mm;font-weight:500;}
+
+  .page-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--navy);padding-bottom:6pt;margin-bottom:12pt;}
+  .page-head h2{font-size:15pt;color:var(--navy);}
+  .page-head .step-tag{font-size:8.5pt;color:#fff;background:var(--navy);padding:3pt 10pt;border-radius:3pt;}
+  .page-head .plain-tag{font-size:8.5pt;color:var(--navy);}
+  .lead{font-size:9.5pt;color:var(--navy);margin-bottom:10pt;}
+  .def-box{background:var(--bg-soft);border-left:4px solid var(--gold);padding:7pt 10pt;font-size:9pt;margin-bottom:10pt;}
+  .badge{display:inline-block;font-size:9pt;font-weight:700;padding:4pt 14pt;border-radius:14pt;color:#fff;}
+  .badge.good{background:var(--green);}
+  .badge.mid{background:var(--orange);}
+  .badge.bad{background:var(--red);}
+  .badge.na{background:#8b93a3;}
+
+  .block-title{font-size:10pt;font-weight:700;color:var(--navy);margin:10pt 0 5pt 0;padding-left:8pt;border-left:4pt solid var(--navy);}
+  table.data{width:100%;border-collapse:collapse;font-size:8.3pt;margin-bottom:6pt;}
+  table.data th{background:var(--navy);color:#fff;padding:5pt 6pt;font-weight:500;text-align:left;}
+  table.data td{padding:5pt 6pt;border-bottom:1px solid #dfe3ea;}
+  table.data tr:nth-child(even) td{background:#f7f8fb;}
+
+  .footer-note{position:absolute;bottom:8mm;left:14mm;right:14mm;font-size:7.5pt;color:#8b93a3;border-top:1px solid #e2e5ec;padding-top:4pt;display:flex;justify-content:space-between;}
+
+  .flow-wrap{display:flex;gap:6pt;margin-top:16pt;}
+  .flow-group{flex:1;border-radius:6pt;padding:10pt;}
+  .flow-group.approach{background:#eef2fb;border:1px solid #c7d3ee;}
+  .flow-group.conversion{background:#fbf5e8;border:1px solid #ecdcb2;}
+  .flow-group h3{font-size:10.5pt;margin-bottom:8pt;}
+  .flow-group.approach h3{color:var(--navy);}
+  .flow-group.conversion h3{color:#8a6d1f;}
+  .flow-step{background:#fff;border-radius:5pt;padding:8pt 9pt;margin-bottom:8pt;box-shadow:0 1px 3px rgba(0,0,0,0.08);}
+  .flow-step .num-badge{display:inline-block;width:16pt;height:16pt;line-height:16pt;text-align:center;border-radius:50%;color:#fff;font-size:8.5pt;margin-right:6pt;}
+  .flow-group.approach .num-badge{background:var(--navy);}
+  .flow-group.conversion .num-badge{background:var(--gold);}
+  .flow-step .step-name{font-weight:700;font-size:9pt;}
+  .flow-step .step-def{font-size:8pt;color:#5c6478;margin-top:3pt;}
+  .arrow-down{text-align:center;color:#aab2c3;font-size:11pt;margin:2pt 0;}
+
+  .diag-box{background:var(--navy);color:#fff;border-radius:6pt;padding:12pt 16pt;font-size:11pt;font-weight:700;text-align:center;margin:10pt 0 14pt 0;}
+  .diag-box .gold{color:var(--gold);}
+  .two-col{display:flex;gap:10pt;}
+  .two-col .col{flex:1;}
+  .issue-card{border:1px solid #e2e5ec;border-radius:6pt;padding:9pt 10pt;margin-bottom:8pt;}
+  .issue-card h4{color:var(--navy);font-size:9.5pt;margin-bottom:4pt;}
+  .good-point{background:#eef7f0;border-left:4pt solid var(--green);padding:8pt 10pt;font-size:8.7pt;margin-bottom:10pt;}
+
+  .priority-box{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;border-radius:8pt;padding:14pt 16pt;margin-bottom:12pt;}
+  .priority-box .tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:8pt;padding:2pt 9pt;border-radius:10pt;margin-bottom:6pt;}
+  .priority-box h3{font-size:13pt;margin-bottom:6pt;}
+  .priority-box p{font-size:9pt;color:#eef1f8;}
+  .seed-list{display:flex;gap:8pt;}
+  .seed-card{flex:1;background:var(--bg-soft);border-radius:6pt;padding:9pt 10pt;font-size:8.3pt;}
+  .seed-card h4{font-size:9pt;color:var(--navy);margin-bottom:4pt;}
+
+  .strength-grid{display:flex;gap:8pt;margin:12pt 0;}
+  .strength-card{flex:1;text-align:center;background:var(--bg-soft);border-radius:6pt;padding:12pt 8pt;}
+  .strength-card .icon{font-size:20pt;margin-bottom:6pt;}
+  .strength-card .t{font-weight:700;font-size:9pt;color:var(--navy);margin-bottom:3pt;}
+  .strength-card .d{font-size:8pt;color:#5c6478;}
+  .closing{text-align:center;margin-top:24pt;font-size:10pt;color:var(--navy);}
+
+  @media print{
+    @page{size:A4 portrait;margin:0;}
+    body{background:#fff;}
+    .page{margin:0;box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 表紙 -->
+<div class="page cover">
+  <div class="kicker">SITE  DIAGNOSTIC  REPORT</div>
+  <h1>サイト現状分析レポート</h1>
+  <div class="sub">〜 2026年11月のデータから見る、いまのサイトの状態（採用視点） 〜</div>
+  <div class="company">株式会社ニモト工業 様</div>
+  <table>
+    <tr><td>対象サイトURL</td><td>https://ltd-nimoto.com/</td></tr>
+    <tr><td>集計期間</td><td>2026年11月1日〜11月30日</td></tr>
+    <tr><td>主な目的</td><td>工場内作業（請負）・派遣スタッフ・事務職の採用 ※サイト内容から推定</td></tr>
+    <tr><td>対応エリア</td><td>大阪府・兵庫県（拠点：大阪市西淀川区）</td></tr>
+  </table>
+</div>
+
+<!-- 2 全体図 -->
+<div class="page">
+  <div class="page-head"><h2>応募・お問い合わせが生まれるまでの道すじ</h2><span class="plain-tag">全体図</span></div>
+  <p class="lead">応募・お問い合わせは、以下の<b>5つのStep</b>を一段ずつ上りきって、初めて生まれます。今回のレポートでは、11月のデータでひとつずつ確認していきます。</p>
+  <div class="flow-wrap">
+    <div class="flow-group approach">
+      <h3>① アプローチ：見つけてもらう</h3>
+      <div class="flow-step"><span class="num-badge">1</span><span class="step-name">検索順位・AIでの紹介</span><div class="step-def">仕事を探している人の画面に、そもそも出ているか</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><span class="num-badge">2</span><span class="step-name">クリック率</span><div class="step-def">表示されても、「ここだ」と選んでもらえているか</div></div>
+    </div>
+    <div class="flow-group conversion">
+      <h3>② コンバージョン：受け皿で活かす</h3>
+      <div class="flow-step"><span class="num-badge">3</span><span class="step-name">流入の質</span><div class="step-def">サイトに来ているのは、新しく探している人か</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><span class="num-badge">4</span><span class="step-name">サイト内での進み方</span><div class="step-def">来てくれた人が、迷わず応募・お問い合わせまで進めているか</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><span class="num-badge">5</span><span class="step-name">反響</span><div class="step-def">最終的に電話・お問い合わせまで到達できたか</div></div>
+    </div>
+  </div>
+  <p style="margin-top:16pt;font-size:8.7pt;color:#5c6478;">次のページから、この5つのStepについて実際のデータをひとつずつ確認していきます。</p>
+  <div class="footer-note"><span>株式会社ニモト工業 様 サイト現状分析レポート</span><span>2 / 10</span></div>
+</div>
+
+<!-- 3 Step1 -->
+<div class="page">
+  <div class="page-head"><h2>Step1　検索順位・AIでの紹介</h2><span class="step-tag">アプローチ</span></div>
+  <div class="def-box">仕事を探している人の画面に、そもそも出ているか</div>
+  <div class="block-title">データで確認できたこと（Google検索 12/14確認）</div>
+  <table class="data">
+    <tr><th>検索した言葉</th><th>Google順位</th><th>上位に並んでいるもの</th></tr>
+    <tr><td>大阪市西淀川区 工場内作業 求人</td><td><b>20位以内になし</b></td><td>Indeed・求人ボックス・タウンワーク・バイトル</td></tr>
+    <tr><td>西淀川区 フォークリフト 求人</td><td><b>1ページ目になし</b></td><td>Indeed・タウンワーク・求人ボックス・イーアイデム</td></tr>
+    <tr><td>西淀川区 派遣会社</td><td><b>14</b>位（2ページ目）</td><td>地元の派遣会社・スタッフサービス・パソナなど</td></tr>
+    <tr><td>ニモト工業（社名）</td><td><b>1</b>位</td><td>—</td></tr>
+  </table>
+  <div class="block-title">AI（ChatGPT）での紹介（12/14確認）</div>
+  <table class="data">
+    <tr><th>AIへの質問</th><th>結果</th></tr>
+    <tr><td>大阪市西淀川区で工場内作業やフォークリフトの仕事をしている会社に就職したい。おすすめの会社は？</td><td>西淀川区の物流・工場系の会社が<b>4</b>社紹介されましたが、<b>ニモト工業の紹介はありませんでした</b></td></tr>
+  </table>
+  <div class="block-title">そこから考えられること</div>
+  <p>社名で探せば1位に出ますが、<b>会社名を知らない求職者が使う言葉では、ほとんど見つけてもらえていません</b>。上位は求人サイトばかりで、会社のホームページはほぼ入っていません。ホームページが仕事を探している人の入口になれていない状態です。</p>
+  <div class="block-title">評価</div>
+  <span class="badge bad">要改善</span>
+  <p style="font-size:8.3pt;color:#5c6478;margin-top:6pt;">※Yahoo!の順位と、言葉ごとの検索回数は今回は未確認です。</p>
+  <div class="footer-note"><span>株式会社ニモト工業 様 サイト現状分析レポート</span><span>3 / 10</span></div>
+</div>
+
+<!-- 4 Step2 -->
+<div class="page">
+  <div class="page-head"><h2>Step2　クリック率</h2><span class="step-tag">アプローチ</span></div>
+  <div class="def-box">表示されても、「ここだ」と思って選んでもらえているか</div>
+  <div class="block-title">データで確認できたこと</div>
+  <p>Search Consoleのデータは今回確認できておらず、検索結果での表示回数・クリック率は<b>データなし</b>です。</p>
+  <div class="block-title">そこから考えられること</div>
+  <p>11月に検索から来た方は<b>9</b>回だけでした（次ページ）。Step1のとおり、求人の言葉ではそもそも画面に出ていないため、選ばれる以前の段階と考えられます。</p>
+  <div class="block-title">確認したいこと</div>
+  <p>Search Consoleを確認できれば、どの言葉で何回表示され、何回選ばれているかまで確認できます。</p>
+  <div class="block-title">評価</div>
+  <span class="badge na">データなし</span>
+  <div class="footer-note"><span>株式会社ニモト工業 様 サイト現状分析レポート</span><span>4 / 10</span></div>
+</div>
+
+<!-- 5 Step3 -->
+<div class="page">
+  <div class="page-head"><h2>Step3　流入の質</h2><span class="step-tag">コンバージョン</span></div>
+  <div class="def-box">サイトに入ってきているのは、新しく探している人か</div>
+  <div class="block-title">データで確認できたこと（2026年11月・セッション数）</div>
+  <table class="data">
+    <tr><th>流入経路</th><th>セッション数</th><th>構成比</th><th>エンゲージメント率</th><th>平均時間</th></tr>
+    <tr><td>すでに接点のある方・URL直接（Direct）</td><td><b>72</b></td><td><b>87.8%</b></td><td><b>76.39%</b></td><td><b>5秒</b></td></tr>
+    <tr><td>検索エンジン経由（オーガニック検索）</td><td><b>9</b></td><td><b>10.98%</b></td><td><b>100%</b></td><td><b>40秒</b></td></tr>
+    <tr><td>他サイト経由（Referral）</td><td><b>2</b></td><td><b>2.44%</b></td><td><b>0%</b></td><td><b>0秒</b></td></tr>
+    <tr><td><b>合計</b></td><td><b>82</b></td><td><b>100%</b></td><td><b>78.05%</b></td><td><b>9秒</b></td></tr>
+  </table>
+  <div class="block-title">そこから考えられること</div>
+  <p>訪問の<b>約9割</b>が「Direct」で、平均<b>5秒</b>で離れています。URLを直接入れて来た方や、営業目的・機械的なアクセスが多いと考えられます。<b>新しく仕事を探して検索から来た方は月9回</b>で、その方たちは平均<b>40秒</b>見てくれています。来てくれれば読んでもらえるので、検索からの入口を増やすことが先決です。</p>
+  <div class="block-title">評価</div>
+  <span class="badge bad">要改善</span>
+  <div class="footer-note"><span>株式会社ニモト工業 様 サイト現状分析レポート</span><span>5 / 10</span></div>
+</div>
+
+<!-- 6 Step4 -->
+<div class="page">
+  <div class="page-head"><h2>Step4　サイト内での進み方</h2><span class="step-tag">コンバージョン</span></div>
+  <div class="def-box">来てくれた人が、迷わず応募・お問い合わせまで進めているか</div>
+  <div class="block-title">データで確認できたこと（2026年11月）</div>
+  <p>1回の訪問あたりの平均時間：<b>9秒</b>（検索から来た方に限ると<b>40秒</b>）</p>
+  <table class="data">
+    <tr><th>よく見られているページ</th><th>表示回数</th><th>平均時間</th></tr>
+    <tr><td>トップページ</td><td><b>82</b></td><td><b>5秒</b></td></tr>
+    <tr><td>お問い合わせ</td><td><b>69</b></td><td><b>3秒</b></td></tr>
+    <tr><td>お問い合わせ（確認・完了）</td><td><b>69</b></td><td><b>1〜4秒</b></td></tr>
+    <tr><td>会社概要</td><td><b>30</b></td><td><b>13秒</b></td></tr>
+    <tr><td>採用情報</td><td><b>11</b></td><td><b>12秒</b></td></tr>
+    <tr><td>脱毛サロン</td><td><b>6</b></td><td><b>5秒</b></td></tr>
+    <tr><td>ブログ一覧</td><td><b>2</b></td><td><b>3秒</b></td></tr>
+  </table>
+  <div class="block-title">そこから考えられること</div>
+  <p>採用情報は月<b>11</b>回・平均<b>12秒</b>で、ほとんど読まれていません。採用ページは給与・時間・休日の表が中心で、「どんな職場か」「未経験からどう覚えるか」「資格取得支援（全額会社負担）でどんな資格が取れるか」といった、<b>応募を決める材料が少ない</b>状態です。せっかくの全額負担の資格支援や、選べる雇用形態が伝わりきっていません。</p>
+  <div class="block-title">評価</div>
+  <span class="badge bad">要改善</span>
+  <div class="footer-note"><span>株式会社ニモト工業 様 サイト現状分析レポート</span><span>6 / 10</span></div>
+</div>
+
+<!-- 7 Step5＋サイト診断 -->
+<div class="page">
+  <div class="page-head"><h2>Step5　反響／サイトの現状診断</h2><span class="step-tag">コンバージョン</span></div>
+  <div class="block-title">Step5：期間中の反響件数</div>
+  <p>11月はお問い合わせフォームの送信完了が<b>35</b>回（<b>20</b>人）記録されています。ただし<b>すべてDirect経由</b>で、完了ページの滞在は平均<b>1秒</b>、検索から来た方の送信は<b>0</b>回でした。営業メールや機械的な送信が多く含まれていると考えられます。</p>
+  <p>実際に届いた中に応募や仕事のご依頼があったか教えていただければ、本当の反響数を確認できます。</p>
+  <div style="text-align:center;margin:6pt 0;"><span class="badge mid">改善余地あり</span></div>
+  <div class="block-title">サイトの現状診断</div>
+  <table class="data">
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>サイトの作り</td><td>2020年1月公開。ホーム・各種案内・脱毛サロン・採用情報・会社概要・お問い合わせ・ブログの構成</td></tr>
+    <tr><td>表示速度（PageSpeed）</td><td>スマホ<b>38点</b>／PC<b>60点</b>。ページの転送が重なっていて、表示に時間がかかっています</td></tr>
+    <tr><td>ブログ・お知らせ</td><td>全<b>2</b>件。最新は<b>2022年5月</b>で、<b>約2年半更新なし</b></td></tr>
+    <tr><td>採用情報</td><td>請負（正社員 月給<b>240,000</b>円〜／アルバイト 時給<b>1,500</b>円〜）と派遣の求人2件。資格取得支援（全額会社負担）あり。職場の写真・スタッフの声・1日の流れはなし</td></tr>
+    <tr><td>気になった点</td><td>サイトのアドレスが「http://」で、安全な接続（https）への転送が重なっています。トップの見出しが「工場内作業」中心で、派遣・事務の求人が伝わりにくい構成です</td></tr>
+  </table>
+  <div class="footer-note"><span>株式会社ニモト工業 様 サイト現状分析レポート</span><span>7 / 10</span></div>
+</div>
+
+<!-- 8 総合診断 -->
+<div class="page">
+  <div class="page-head"><h2>いまの状態を一言でいうと</h2><span class="plain-tag">総合診断</span></div>
+  <div class="diag-box"><span class="gold">求職者に見つけてもらう入口が、ほとんどない状態</span>です。まずは入口づくりから</div>
+  <div class="good-point">
+    <b>良い点：</b>社名検索では<b>1位</b>。検索から来た方は平均<b>40秒</b>読んでくれています。月給<b>240,000</b>円〜・資格取得支援（全額会社負担）・正社員/アルバイトを選べるなど、<b>求職者に響く条件</b>がすでにそろっています。
+  </div>
+  <div class="two-col">
+    <div class="col">
+      <div class="issue-card">
+        <h4>① 求人の言葉で見つからない（アプローチ）</h4>
+        <p style="font-size:8.5pt;">「西淀川区 工場内作業 求人」は<b>20位以内になし</b>。検索から来た方は月<b>9</b>回だけで、ブログは<b>約2年半</b>止まっています。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="issue-card">
+        <h4>② 良い条件が伝わっていない（コンバージョン）</h4>
+        <p style="font-size:8.5pt;">採用情報は月<b>11</b>回・<b>12秒</b>。職場の様子や資格支援の中身が見えず、応募を決める材料が足りません。</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin-top:10pt;font-size:9pt;color:var(--navy);">条件は良いのに、それを知ってもらう入口がない状態です。<b>検索で見つけてもらえるようになれば、来た人が読んでくれる素地はある</b>ので、伸びしろは大きいと考えられます。</p>
+  <div class="footer-note"><span>株式会社ニモト工業 様 サイト現状分析レポート</span><span>8 / 10</span></div>
+</div>
+
+<!-- 9 打ち手 -->
+<div class="page">
+  <div class="page-head"><h2>これからの打ち手</h2><span class="plain-tag">推奨施策の方向性</span></div>
+  <div class="priority-box">
+    <span class="tag">最優先</span>
+    <h3>ブログで「求人の言葉」の入口をたくさんつくる</h3>
+    <p>いまは求人の言葉で検索しても、上位は求人サイトばかりです。「西淀川区 フォークリフト 求人」「工場内作業 未経験」「派遣 事務 大阪市」のような言葉ごとに、<b>仕事内容・資格取得支援・1日の流れ・働く人の様子</b>を伝える記事を積み重ねると、記事そのものが検索の入口になります。GoogleやAIは、<b>中身の濃い記事が多く、更新が続いているサイト</b>を紹介しやすくなります。</p>
+  </div>
+  <div class="block-title">今後見えてくる展開（種まき）</div>
+  <div class="seed-list">
+    <div class="seed-card">
+      <h4>採用ページに「働く姿」を足す</h4>
+      <p>職場の写真、スタッフの声、未経験から覚える流れ、取れる資格を載せると、ブログから来た人を応募まで運べます。</p>
+    </div>
+    <div class="seed-card">
+      <h4>AIで紹介される会社へ</h4>
+      <p>記事が増えると、AIが「西淀川区で働ける会社」として名前を挙げる材料になります。</p>
+    </div>
+    <div class="seed-card">
+      <h4>企業さま向けの派遣・請負の入口</h4>
+      <p>人材をお探しの企業さま向けの記事も増やすと、派遣・請負のご依頼の入口にもなります。</p>
+    </div>
+  </div>
+  <div class="footer-note"><span>株式会社ニモト工業 様 サイト現状分析レポート</span><span>9 / 10</span></div>
+</div>
+
+<!-- 10 まとめ -->
+<div class="page">
+  <div class="page-head"><h2>まず、ここから</h2><span class="plain-tag">まとめ</span></div>
+  <p class="lead">良い条件はそろっています。あとは見つけてもらう入口づくりです。</p>
+  <div class="strength-grid">
+    <div class="strength-card"><div class="icon">💴</div><div class="t">求職者に響く条件</div><div class="d">月給240,000円〜・資格取得支援（全額会社負担）・雇用形態を選べる</div></div>
+    <div class="strength-card"><div class="icon">📖</div><div class="t">来た人は読んでくれる</div><div class="d">検索から来た方は平均40秒。入口が増えれば応募につながる素地があります</div></div>
+    <div class="strength-card"><div class="icon">🏭</div><div class="t">約30年の実績</div><div class="d">西淀川区で創業約30年。請負と派遣の両方を手がける強み</div></div>
+  </div>
+  <p>約2年半止まっているブログを動かし、求人の言葉で見つけてもらえる入口を増やすことで、応募につなげられる余地が大きいと考えられます。まずは今回のデータを一緒に振り返りながら、どんな仕事・どんな言葉から発信していくか、無理のない範囲で考えていければと思います。</p>
+  <div class="closing">ご不明な点や、進め方について、いつでもご相談ください。</div>
+  <div class="footer-note"><span>株式会社ニモト工業 様 サイト現状分析レポート</span><span>10 / 10</span></div>
+</div>
+
+</body>
+</html>
