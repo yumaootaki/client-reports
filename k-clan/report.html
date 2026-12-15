@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>株式会社K-clan 様 サイト現状分析レポート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1a2f5e;
+    --navy-light:#2c4576;
+    --gold:#c9a84c;
+    --green:#2e8b57;
+    --orange:#d98c1e;
+    --red:#c0392b;
+    --bg-soft:#f4f6fa;
+    --text:#26324a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    font-size:9pt;
+    color:var(--text);
+    background:#ddd;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .page{
+    width:210mm;
+    height:297mm;
+    background:#fff;
+    margin:0 auto 6mm auto;
+    position:relative;
+    overflow:hidden;
+    page-break-after:always;
+    padding:12mm 14mm;
+  }
+  .page:last-child{page-break-after:auto;}
+  section{page-break-inside:avoid;}
+  b, strong{font-weight:700;}
+  h1,h2,h3,h4{margin:0;font-weight:700;}
+  p{margin:0 0 4pt 0;line-height:1.55;}
+  .num{font-weight:700;color:var(--navy);}
+
+  .cover{
+    background:var(--navy);
+    color:#fff;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+  }
+  .cover .kicker{letter-spacing:0.3em;font-size:9pt;color:var(--gold);margin-bottom:14pt;}
+  .cover h1{font-size:28pt;letter-spacing:0.06em;margin-bottom:10pt;}
+  .cover .sub{font-size:12pt;color:#dfe6f2;margin-bottom:36pt;}
+  .cover .company{font-size:15pt;font-weight:700;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:10pt 24pt;margin-bottom:30pt;}
+  .cover table{border-collapse:collapse;font-size:9.5pt;width:135mm;}
+  .cover table td{padding:7pt 10pt;border-bottom:1px solid rgba(255,255,255,0.25);text-align:left;}
+  .cover table td:first-child{color:var(--gold);width:32mm;font-weight:500;}
+
+  .page-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--navy);padding-bottom:6pt;margin-bottom:12pt;}
+  .page-head h2{font-size:15pt;color:var(--navy);}
+  .page-head .step-tag{font-size:8.5pt;color:#fff;background:var(--navy);padding:3pt 10pt;border-radius:3pt;}
+  .page-head .plain-tag{font-size:8.5pt;color:var(--navy);}
+  .lead{font-size:9.5pt;color:var(--navy);margin-bottom:10pt;}
+  .def-box{background:var(--bg-soft);border-left:4px solid var(--gold);padding:7pt 10pt;font-size:9pt;margin-bottom:10pt;}
+  .badge{display:inline-block;font-size:9pt;font-weight:700;padding:4pt 14pt;border-radius:14pt;color:#fff;}
+  .badge.good{background:var(--green);}
+  .badge.mid{background:var(--orange);}
+  .badge.bad{background:var(--red);}
+  .badge.na{background:#8b93a3;}
+
+  .block-title{font-size:10pt;font-weight:700;color:var(--navy);margin:10pt 0 5pt 0;padding-left:8pt;border-left:4pt solid var(--navy);}
+  table.data{width:100%;border-collapse:collapse;font-size:8.3pt;margin-bottom:6pt;}
+  table.data th{background:var(--navy);color:#fff;padding:5pt 6pt;font-weight:500;text-align:left;}
+  table.data td{padding:5pt 6pt;border-bottom:1px solid #dfe3ea;}
+  table.data tr:nth-child(even) td{background:#f7f8fb;}
+
+  .footer-note{position:absolute;bottom:8mm;left:14mm;right:14mm;font-size:7.5pt;color:#8b93a3;border-top:1px solid #e2e5ec;padding-top:4pt;display:flex;justify-content:space-between;}
+
+  .flow-wrap{display:flex;gap:6pt;margin-top:16pt;}
+  .flow-group{flex:1;border-radius:6pt;padding:10pt;}
+  .flow-group.approach{background:#eef2fb;border:1px solid #c7d3ee;}
+  .flow-group.conversion{background:#fbf5e8;border:1px solid #ecdcb2;}
+  .flow-group h3{font-size:10.5pt;margin-bottom:8pt;}
+  .flow-group.approach h3{color:var(--navy);}
+  .flow-group.conversion h3{color:#8a6d1f;}
+  .flow-step{background:#fff;border-radius:5pt;padding:8pt 9pt;margin-bottom:8pt;box-shadow:0 1px 3px rgba(0,0,0,0.08);}
+  .flow-step .num-badge{display:inline-block;width:16pt;height:16pt;line-height:16pt;text-align:center;border-radius:50%;color:#fff;font-size:8.5pt;margin-right:6pt;}
+  .flow-group.approach .num-badge{background:var(--navy);}
+  .flow-group.conversion .num-badge{background:var(--gold);}
+  .flow-step .step-name{font-weight:700;font-size:9pt;}
+  .flow-step .step-def{font-size:8pt;color:#5c6478;margin-top:3pt;}
+  .arrow-down{text-align:center;color:#aab2c3;font-size:11pt;margin:2pt 0;}
+
+  .diag-box{background:var(--navy);color:#fff;border-radius:6pt;padding:12pt 16pt;font-size:11pt;font-weight:700;text-align:center;margin:10pt 0 14pt 0;}
+  .diag-box .gold{color:var(--gold);}
+  .two-col{display:flex;gap:10pt;}
+  .two-col .col{flex:1;}
+  .issue-card{border:1px solid #e2e5ec;border-radius:6pt;padding:9pt 10pt;margin-bottom:8pt;}
+  .issue-card h4{color:var(--navy);font-size:9.5pt;margin-bottom:4pt;}
+  .good-point{background:#eef7f0;border-left:4pt solid var(--green);padding:8pt 10pt;font-size:8.7pt;margin-bottom:10pt;}
+
+  .priority-box{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;border-radius:8pt;padding:14pt 16pt;margin-bottom:12pt;}
+  .priority-box .tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:8pt;padding:2pt 9pt;border-radius:10pt;margin-bottom:6pt;}
+  .priority-box h3{font-size:13pt;margin-bottom:6pt;}
+  .priority-box p{font-size:9pt;color:#eef1f8;}
+  .seed-list{display:flex;gap:8pt;}
+  .seed-card{flex:1;background:var(--bg-soft);border-radius:6pt;padding:9pt 10pt;font-size:8.3pt;}
+  .seed-card h4{font-size:9pt;color:var(--navy);margin-bottom:4pt;}
+
+  .strength-grid{display:flex;gap:8pt;margin:12pt 0;}
+  .strength-card{flex:1;text-align:center;background:var(--bg-soft);border-radius:6pt;padding:12pt 8pt;}
+  .strength-card .icon{font-size:20pt;margin-bottom:6pt;}
+  .strength-card .t{font-weight:700;font-size:9pt;color:var(--navy);margin-bottom:3pt;}
+  .strength-card .d{font-size:8pt;color:#5c6478;}
+  .closing{text-align:center;margin-top:24pt;font-size:10pt;color:var(--navy);}
+
+  @media print{
+    @page{size:A4 portrait;margin:0;}
+    body{background:#fff;}
+    .page{margin:0;box-shadow:none;}
+  }
+</style>
+<style>
+.ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9pt;margin:10pt 0;}
+.ba-card{border:1px solid #d9dee8;border-radius:8px;padding:10pt 8pt;text-align:center;background:#fafbfd;}
+.ba-card .l{font-size:8.5pt;color:#5c6478;margin-bottom:5pt;font-weight:bold;}
+.ba-card .v{font-size:10pt;color:#5c6478;}
+.ba-card .v b{font-size:17pt;color:var(--navy);}
+.ba-card .v .before{font-size:11pt;color:#8a92a6;font-weight:bold;}
+.ba-card .up{display:inline-block;margin-top:5pt;background:#e8f5ec;color:#1f7a3d;font-weight:bold;font-size:8.5pt;padding:2pt 8pt;border-radius:10pt;}
+.ba-card .down{display:inline-block;margin-top:5pt;background:#fdecec;color:#b42318;font-weight:bold;font-size:8.5pt;padding:2pt 8pt;border-radius:10pt;}
+.bars{margin:8pt 0 4pt;}
+.bar-row{display:flex;align-items:center;margin:3pt 0;font-size:8.5pt;}
+.bar-row .m{width:62pt;color:#5c6478;}
+.bar-row .b{height:11pt;border-radius:2pt;background:#9fb3d1;}
+.bar-row .b.after{background:var(--navy);}
+.bar-row .b.warn{background:#d98b8b;}
+.bar-row .n{margin-left:5pt;font-weight:bold;color:var(--navy);}
+.sep-label{font-size:8pt;color:#8a92a6;margin:5pt 0 2pt;border-top:1px dashed #cfd5e1;padding-top:3pt;}
+.sim-table td,.sim-table th{text-align:center;}
+.note-s{font-size:8.2pt;color:#5c6478;margin-top:5pt;}
+</style>
+<body>
+
+<!-- 1 表紙 -->
+<div class="page cover">
+  <div class="kicker">SITE  DIAGNOSTIC  REPORT</div>
+  <h1>サイト現状分析レポート</h1>
+  <div class="sub">〜 6月のバージョンアップの成果と、次の一手 〜</div>
+  <div class="company">株式会社K-clan 様</div>
+  <table>
+    <tr><td>対象サイトURL</td><td>https://k-clan.biz/</td></tr>
+    <tr><td>比較した期間</td><td>バージョンアップ前：2025年12月〜2026年5月（6か月）<br>バージョンアップ後：2026年7月〜11月（5か月）</td></tr>
+    <tr><td>主な目的</td><td>業務用エアコン分解洗浄・ビルメンテナンス・原状回復工事のご依頼／スタッフの採用</td></tr>
+    <tr><td>対応エリア</td><td>茨城県南部（龍ケ崎市・取手市・牛久市ほか）・関東一円</td></tr>
+  </table>
+</div>
+
+<!-- 2 成果のまとめ -->
+<div class="page">
+  <div class="page-head"><h2>バージョンアップで、何が変わったか</h2><span class="plain-tag">成果のまとめ</span></div>
+  <p class="lead">6月のバージョンアップの前と後で、同じGoogleアナリティクスのデータを比べました。<b>サイトに来た方が、お問い合わせまで進む力</b>がはっきり上がっています。</p>
+  <div class="ba-grid">
+    <div class="ba-card"><div class="l">フォームからのお問い合わせ</div><div class="v"><span class="before">月2.0件</span> → <b>月4.8件</b></div><span class="up">2.4倍</span></div>
+    <div class="ba-card"><div class="l">お問い合わせ率<br><span style="font-weight:normal;font-size:7.8pt;">（訪問100回あたり）</span></div><div class="v"><span class="before">0.87%</span> → <b>2.11%</b></div><span class="up">2.4倍</span></div>
+    <div class="ba-card"><div class="l">スマホからの電話タップ<br><span style="font-weight:normal;font-size:7.8pt;">（期間合計）</span></div><div class="v"><span class="before">2回</span> → <b>17回</b></div><span class="up">8.5倍</span></div>
+  </div>
+  <div class="ba-grid">
+    <div class="ba-card"><div class="l">検索から来た方の<br>お問い合わせ・電話の割合</div><div class="v"><span class="before">0.4%</span> → <b>5.0%</b></div><span class="up">約12倍</span></div>
+    <div class="ba-card"><div class="l">検索から来た方のうち<br>しっかり見てくれた割合</div><div class="v"><span class="before">69%</span> → <b>76%</b></div><span class="up">+7ポイント</span></div>
+    <div class="ba-card"><div class="l">1回の訪問で<br>見られるページ数</div><div class="v"><span class="before">1.69</span> → <b>1.97</b></div><span class="up">+17%</span></div>
+  </div>
+  <div class="good-point"><b>ひとことで言うと：</b>サイトの<b>「受け皿」は大きく良くなりました</b>。来てくれた方が内容をよく見て、お問い合わせ・お電話まで進むようになっています。</div>
+  <p class="note-s">※電話タップは、バージョンアップ後に計測の仕組みを整えたため、前の数字は少なめに出ている可能性があります。フォームのお問い合わせは前後とも同じ方法で数えています。</p>
+  <div class="footer-note"><span>株式会社K-clan 様 サイト現状分析レポート</span><span>2 / 10</span></div>
+</div>
+
+<!-- 3 成果① お問い合わせ -->
+<div class="page">
+  <div class="page-head"><h2>成果①　お問い合わせが増えた</h2><span class="step-tag">コンバージョン</span></div>
+  <div class="def-box">来てくれた方が、お問い合わせ・お電話まで進めているか</div>
+  <div class="block-title">月ごとのお問い合わせ・電話タップの数</div>
+  <div class="bars">
+    <div class="sep-label">バージョンアップ前</div>
+    <div class="bar-row"><span class="m">2025年12月</span><span class="b" style="width:11pt"></span><span class="n">1</span></div>
+    <div class="bar-row"><span class="m">2026年1月</span><span class="b" style="width:2pt"></span><span class="n">0</span></div>
+    <div class="bar-row"><span class="m">2026年2月</span><span class="b" style="width:22pt"></span><span class="n">2</span></div>
+    <div class="bar-row"><span class="m">2026年3月</span><span class="b" style="width:55pt"></span><span class="n">5</span></div>
+    <div class="bar-row"><span class="m">2026年4月</span><span class="b" style="width:33pt"></span><span class="n">3</span></div>
+    <div class="bar-row"><span class="m">2026年5月</span><span class="b" style="width:11pt"></span><span class="n">1</span></div>
+    <div class="sep-label">バージョンアップ後</div>
+    <div class="bar-row"><span class="m">2026年7月</span><span class="b after" style="width:99pt"></span><span class="n">9</span></div>
+    <div class="bar-row"><span class="m">2026年8月</span><span class="b after" style="width:121pt"></span><span class="n">11</span></div>
+    <div class="bar-row"><span class="m">2026年9月</span><span class="b after" style="width:132pt"></span><span class="n">12</span></div>
+    <div class="bar-row"><span class="m">2026年10月</span><span class="b after" style="width:22pt"></span><span class="n">2</span></div>
+    <div class="bar-row"><span class="m">2026年11月</span><span class="b after" style="width:66pt"></span><span class="n">6</span></div>
+  </div>
+  <table class="data">
+    <tr><th></th><th>前（6か月）</th><th>後（5か月）</th></tr>
+    <tr><td>フォームのお問い合わせ</td><td><b>12</b>件（月2.0件）</td><td><b>24</b>件（月4.8件）</td></tr>
+    <tr><td>訪問100回あたりのお問い合わせ</td><td><b>0.87</b>件</td><td><b>2.11</b>件</td></tr>
+  </table>
+  <div class="block-title">そこから考えられること</div>
+  <p>サイトに来た方の数はほぼ同じなのに、<b>お問い合わせは2.4倍</b>になりました。料金表・選ばれる理由・FAQなどの内容を整え、どのページからもお問い合わせへ進みやすくしたことが効いていると考えられます。一方、<b>10月・11月は訪問そのものが減り</b>、お問い合わせも少なくなっています（5ページ）。</p>
+  <div class="block-title">評価</div>
+  <span class="badge good">大きく改善</span>
+  <div class="footer-note"><span>株式会社K-clan 様 サイト現状分析レポート</span><span>3 / 10</span></div>
+</div>
+
+<!-- 4 成果② 見られ方 -->
+<div class="page">
+  <div class="page-head"><h2>成果②　大事なページが、じっくり読まれるように</h2><span class="step-tag">コンバージョン</span></div>
+  <div class="def-box">来てくれた方が、会社やサービスの内容をしっかり見てくれているか</div>
+  <div class="block-title">ページごとの平均の閲覧時間（1人あたり）</div>
+  <table class="data">
+    <tr><th>ページ</th><th>前</th><th>後</th><th>変化</th></tr>
+    <tr><td>採用情報（求職者のみなさまへ）</td><td>19秒</td><td><b>54秒</b></td><td>約2.8倍</td></tr>
+    <tr><td>会社概要</td><td>20秒</td><td><b>24秒</b></td><td>+4秒</td></tr>
+    <tr><td>業務案内</td><td>9秒</td><td><b>13秒</b></td><td>+4秒</td></tr>
+    <tr><td>トップページ</td><td>16秒</td><td><b>17秒</b></td><td>+1秒</td></tr>
+  </table>
+  <div class="block-title">サイトの見られ方</div>
+  <table class="data">
+    <tr><th></th><th>前</th><th>後</th></tr>
+    <tr><td>1回の訪問で見られるページ数</td><td>1.69ページ</td><td><b>1.97</b>ページ</td></tr>
+    <tr><td>検索から来た方のうち、しっかり見てくれた割合</td><td>69%</td><td><b>76%</b></td></tr>
+    <tr><td>料金表の閲覧時間（1人あたり）</td><td>—</td><td><b>26</b>秒（5か月で55回表示）</td></tr>
+  </table>
+  <div class="block-title">そこから考えられること</div>
+  <p>会社概要・業務案内・採用情報など、<b>お客様や求職者が「どんな会社か」を確かめるページの閲覧時間が伸びました</b>。料金表も、じっくり比べて読まれています。</p>
+  <p class="note-s">※サイト全体の平均時間（1回の訪問あたり26秒→21秒）は少し下がっています。これは、以前よく読まれていたコラム記事の閲覧が減ったためです（5ページ）。お客様が見る主要ページでは、上の表のとおり伸びています。</p>
+  <div class="block-title">評価</div>
+  <span class="badge good">改善</span>
+  <div class="footer-note"><span>株式会社K-clan 様 サイト現状分析レポート</span><span>4 / 10</span></div>
+</div>
+
+<!-- 5 課題 入口 -->
+<div class="page">
+  <div class="page-head"><h2>次の課題　検索から来る方が減っている</h2><span class="step-tag">アプローチ</span></div>
+  <div class="def-box">お客様の画面に、そもそも出ていて、選んでもらえているか</div>
+  <div class="block-title">検索から来た方の数（月あたり）</div>
+  <div class="bars">
+    <div class="bar-row"><span class="m">2025年3〜5月</span><span class="b" style="width:160pt"></span><span class="n">平均160人</span></div>
+    <div class="bar-row"><span class="m">2025年9〜11月</span><span class="b" style="width:89pt"></span><span class="n">平均89人</span></div>
+    <div class="bar-row"><span class="m">2025年12月〜26年5月</span><span class="b" style="width:72pt"></span><span class="n">平均72人</span></div>
+    <div class="bar-row"><span class="m">2026年10〜11月</span><span class="b warn" style="width:28pt"></span><span class="n">平均28人</span></div>
+  </div>
+  <div class="block-title">以前、検索から人を呼んでいたページ（2026年3月）</div>
+  <table class="data">
+    <tr><th>検索された言葉</th><th>順位</th><th>読まれていた記事</th></tr>
+    <tr><td>清掃で大切なこと／清掃員の心得</td><td><b>1</b>位前後</td><td>清掃業において大切な心がけ</td></tr>
+    <tr><td>害虫駆除 資格</td><td><b>3</b>位</td><td>害虫駆除に役立つ4つの資格</td></tr>
+    <tr><td>害虫駆除 仕事 きつい</td><td><b>2</b>位</td><td>害虫駆除の仕事って大変？</td></tr>
+  </table>
+  <div class="block-title">そこから考えられること</div>
+  <p>以前の検索からの訪問は、<b>2023年に書いたコラム記事</b>が支えていました。この記事は新しいサイトにも残っていますが、<b>以前の住所（URL）から新しいページへのつなぎ直しができておらず</b>、「ページが見つかりません」の表示が5か月で<b>148</b>回出ています。また、2026年のブログ更新は<b>5</b>件で、うち3件は求人のお知らせでした。</p>
+  <p>ただし、以前のコラムを読みに来ていた方は「清掃の心がけ」「資格」を調べている方が中心で、<b>お問い合わせにはほとんどつながっていませんでした（0.4%）</b>。これからは、<b>お仕事を頼みたい方が検索する言葉</b>で入口を作ることが大切です。</p>
+  <div class="block-title">評価</div>
+  <span class="badge bad">要改善</span>
+  <div class="footer-note"><span>株式会社K-clan 様 サイト現状分析レポート</span><span>5 / 10</span></div>
+</div>
+
+<!-- 6 いまの検索の見え方 -->
+<div class="page">
+  <div class="page-head"><h2>いま、お客様の検索でどう見えているか</h2><span class="step-tag">アプローチ</span></div>
+  <div class="def-box">お仕事を頼みたい方が検索したとき、K-clanが出ているか</div>
+  <div class="block-title">データで確認できたこと（Search Console 2026年11月）</div>
+  <table class="data">
+    <tr><th>検索された言葉</th><th>平均順位</th><th>表示回数</th><th>クリック</th></tr>
+    <tr><td>業務用エアコン 龍ケ崎市</td><td><b>8.4</b>位</td><td>37回</td><td>0回</td></tr>
+    <tr><td>業務用エアコン分解洗浄 茨城</td><td><b>21.4</b>位</td><td>33回</td><td>0回</td></tr>
+    <tr><td>ビルメンテナンス 龍ケ崎</td><td><b>19.9</b>位</td><td>32回</td><td>0回</td></tr>
+    <tr><td>ケークラン（社名）</td><td><b>7.7</b>位</td><td>25回</td><td>0回</td></tr>
+    <tr><td>龍ケ崎市 正社員・求人</td><td>9〜17位</td><td>数回</td><td>0回</td></tr>
+  </table>
+  <div class="block-title">サイトの中身で気になったこと</div>
+  <table class="data">
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>ブログ</td><td>全<b>約78</b>件。お客様向けのコラムは<b>2023年</b>が中心で、2026年は求人のお知らせが主</td></tr>
+    <tr><td>施工実績</td><td>掲載は<b>約20〜30件</b>、最新は<b>2024年4月</b>。サイトの「実績2,000件以上」に対して、見える事例がまだ少ない状態</td></tr>
+    <tr><td>取り扱っている言葉</td><td>「取手市」「牛久市」「つくば市」など周辺の地域名と、サービス名を組み合わせた記事が少ない状態です</td></tr>
+    <tr><td>表示速度（PageSpeed）</td><td>スマホ<b>77点</b>／PC<b>64点</b></td></tr>
+  </table>
+  <div class="block-title">そこから考えられること</div>
+  <p>「業務用エアコン 龍ケ崎市」では1ページ目に出始めていますが、<b>表示されてもまだ選ばれていません</b>。「茨城」「周辺の市」まで広げると2ページ目以降で、お客様の目に届いていない状態です。</p>
+  <div class="block-title">評価</div>
+  <span class="badge mid">伸びしろあり</span>
+  <div class="footer-note"><span>株式会社K-clan 様 サイト現状分析レポート</span><span>6 / 10</span></div>
+</div>
+
+<!-- 7 総合診断 -->
+<div class="page">
+  <div class="page-head"><h2>いまの状態を一言でいうと</h2><span class="plain-tag">総合診断</span></div>
+  <div class="diag-box"><span class="gold">受け皿は整った。次は、お客様を連れてくる「入口」を増やす</span>段階です</div>
+  <div class="good-point">
+    <b>バージョンアップの成果：</b>お問い合わせは<b>月2.0件→4.8件</b>。検索から来た方のお問い合わせ・お電話の割合は<b>0.4%→5.0%</b>になりました。<b>来てもらえれば、お問い合わせにつながるサイト</b>になっています。
+  </div>
+  <div class="two-col">
+    <div class="col">
+      <div class="issue-card">
+        <h4>① 入口が細くなっている</h4>
+        <p style="font-size:8.5pt;">検索から来る方は月<b>72</b>人→<b>28</b>人（10〜11月）。以前の入口だったコラム記事が働かなくなり、新しい記事もほとんど増えていません。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="issue-card">
+        <h4>② お客様が探す言葉で、まだ上位にいない</h4>
+        <p style="font-size:8.5pt;">「業務用エアコン分解洗浄 茨城」21位、「ビルメンテナンス 龍ケ崎」20位。周辺の地域名とサービスを組み合わせた記事が少ない状態です。</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin-top:10pt;font-size:9pt;color:var(--navy);">いまのサイトは、<b>来てくれた方の20人に1人が、お問い合わせかお電話をくれる</b>状態です。だからこそ、<b>入口を増やせば、そのままお問い合わせの数に効いてきます</b>。</p>
+  <div class="footer-note"><span>株式会社K-clan 様 サイト現状分析レポート</span><span>7 / 10</span></div>
+</div>
+
+<!-- 8 打ち手 -->
+<div class="page">
+  <div class="page-head"><h2>これからの打ち手</h2><span class="plain-tag">推奨施策の方向性</span></div>
+  <div class="priority-box">
+    <span class="tag">最優先</span>
+    <h3>ブログパックで、お客様が検索する言葉の入口を増やす</h3>
+    <p>以前のコラムは「清掃の心がけ」「資格」など読み物が中心で、お問い合わせにはつながりにくい入口でした。これからは<b>お仕事を頼みたい方が検索する言葉</b>で記事を積み上げます。整った受け皿（料金表・選ばれる理由・FAQ）へ、そのまま案内できます。</p>
+  </div>
+  <div class="block-title">書いていく記事の例</div>
+  <table class="data">
+    <tr><th>種類</th><th>記事の例</th></tr>
+    <tr><td>地域×サービス</td><td>取手市・牛久市・つくば市・土浦市の業務用エアコン分解洗浄／龍ケ崎市の原状回復工事</td></tr>
+    <tr><td>現場の事例</td><td>「牛久市の工場で壁面清掃」のように、施工前後の写真・作業内容・日数を書いた記事（施工実績を増やすことにもなります）</td></tr>
+    <tr><td>お客様の疑問</td><td>業務用エアコンの洗浄は何年ごと？／費用の目安は？／退去時の原状回復はどこまで必要？</td></tr>
+    <tr><td>採用</td><td>現場の1日・先輩の声（採用ページは閲覧時間が約2.8倍に伸びており、読まれる下地があります）</td></tr>
+  </table>
+  <div class="block-title">あわせて整えること</div>
+  <div class="seed-list">
+    <div class="seed-card">
+      <h4>以前の記事をつなぎ直す</h4>
+      <p>以前のコラムの住所から、新しい記事ページへ案内されるようにします。これまで積み上げた評価を取り戻せます。</p>
+    </div>
+    <div class="seed-card">
+      <h4>Googleの口コミ</h4>
+      <p>工事が終わったお客様にお願いすると、地図検索やAIで選ばれやすくなります。</p>
+    </div>
+    <div class="seed-card">
+      <h4>AIで紹介される会社へ</h4>
+      <p>地域とサービスの記事が増えると、ChatGPTなどのAIが紹介する材料になります（バージョンアップ後、AI経由の訪問も出始めています）。</p>
+    </div>
+  </div>
+  <div class="footer-note"><span>株式会社K-clan 様 サイト現状分析レポート</span><span>8 / 10</span></div>
+</div>
+
+<!-- 9 試算 -->
+<div class="page">
+  <div class="page-head"><h2>入口を増やすと、どうなるか</h2><span class="plain-tag">見込みの目安</span></div>
+  <p class="lead">バージョンアップ後の「検索から来た方の<b>約5%</b>がお問い合わせ・お電話をくれる」という実績をもとに、検索からの訪問が増えたときの目安を出しました。</p>
+  <table class="data sim-table">
+    <tr><th>検索からの訪問（月）</th><th>お問い合わせ・お電話の目安（月）</th><th>どんな状態か</th></tr>
+    <tr><td>約30回</td><td><b>約1〜2件</b></td><td>いま（2026年10〜11月）</td></tr>
+    <tr><td>約80回</td><td><b>約4件</b></td><td>バージョンアップ前の水準に戻す</td></tr>
+    <tr><td>約160回</td><td><b>約8件</b></td><td>2025年春の水準まで増やす</td></tr>
+  </table>
+  <p class="note-s">※実績の割合をそのまま当てはめた目安で、結果をお約束するものではありません。お客様が検索する言葉で入ってくる方は、読み物の記事から入る方より、お問い合わせにつながりやすいと考えられます。</p>
+  <div class="block-title">進め方のイメージ</div>
+  <table class="data">
+    <tr><th>時期</th><th>やること</th></tr>
+    <tr><td>はじめの1〜2か月</td><td>以前の記事のつなぎ直し。龍ケ崎市・取手市・牛久市の「業務用エアコン分解洗浄」「原状回復」の記事から書く</td></tr>
+    <tr><td>3〜6か月</td><td>現場の事例記事・お客様の疑問の記事を増やし、周辺の地域へ広げる</td></tr>
+    <tr><td>半年以降</td><td>検索順位とお問い合わせの数を見ながら、反応のよいテーマを増やす</td></tr>
+  </table>
+  <p style="margin-top:8pt;">記事は、検索で見つけてもらえるようになるまで<b>数か月</b>かかるのが一般的です。早く始めるほど、効果が出る時期も早まります。</p>
+  <div class="footer-note"><span>株式会社K-clan 様 サイト現状分析レポート</span><span>9 / 10</span></div>
+</div>
+
+<!-- 10 まとめ -->
+<div class="page">
+  <div class="page-head"><h2>まず、ここから</h2><span class="plain-tag">まとめ</span></div>
+  <p class="lead">バージョンアップで受け皿はできました。次は、お客様を連れてくる入口づくりです。</p>
+  <div class="strength-grid">
+    <div class="strength-card"><div class="icon">📈</div><div class="t">お問い合わせ2.4倍</div><div class="d">月2.0件→4.8件。訪問100回あたり0.87件→2.11件</div></div>
+    <div class="strength-card"><div class="icon">📖</div><div class="t">しっかり読まれる</div><div class="d">採用情報の閲覧時間は約2.8倍。会社概要・業務案内も閲覧時間が伸びています</div></div>
+    <div class="strength-card"><div class="icon">🔍</div><div class="t">次は入口づくり</div><div class="d">検索から来る方は月28人まで減少。ここを増やせば、お問い合わせに直結します</div></div>
+  </div>
+  <p>代表の業界歴20年以上・実績2,000件以上という強みや、清掃・エアコン・原状回復をまとめて頼める良さは、いまのサイトでしっかり伝わるようになりました。あとは、<b>それを必要としているお客様に見つけてもらう</b>ことです。ブログパックで、地域とサービスごとの入口を一つずつ増やしていければと思います。</p>
+  <div class="closing">ご不明な点や、進め方について、いつでもご相談ください。</div>
+  <div class="footer-note"><span>株式会社K-clan 様 サイト現状分析レポート</span><span>10 / 10</span></div>
+</div>
+
+</body>
+</html>
